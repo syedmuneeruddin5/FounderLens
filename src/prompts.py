@@ -390,7 +390,10 @@ Narrative paragraph rules:
 - If evidence was weak, reflect that honestly
 
 Return ONLY the JSON:
-{canvas_schema_template}"""
+{canvas_schema_template}
+
+Ensure you fully complete the JSON object. It is critical that you generate the complete schema along with the final "synthesis" section.
+"""
 
 CARD_CORRECTION_SYSTEM = """You are updating a specific card in a startup canvas based on a founder's correction.
 - Update ONLY the card named below. Touch no other fields.

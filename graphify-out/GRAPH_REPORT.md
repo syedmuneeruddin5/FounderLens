@@ -1,16 +1,16 @@
 # Graph Report - FounderLens  (2026-06-29)
 
 ## Corpus Check
-- 136 files · ~107,423 words
+- 145 files · ~114,385 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 2032 nodes · 2096 edges · 150 communities (141 shown, 9 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 13 edges (avg confidence: 0.8)
+- 2089 nodes · 2160 edges · 156 communities (147 shown, 9 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 18 edges (avg confidence: 0.77)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `948b13a7`
+- Built from commit: `847ae53d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -162,6 +162,13 @@
 - [[_COMMUNITY_Community 146|Community 146]]
 - [[_COMMUNITY_Community 147|Community 147]]
 - [[_COMMUNITY_Community 148|Community 148]]
+- [[_COMMUNITY_Community 149|Community 149]]
+- [[_COMMUNITY_Community 150|Community 150]]
+- [[_COMMUNITY_Community 151|Community 151]]
+- [[_COMMUNITY_Community 152|Community 152]]
+- [[_COMMUNITY_Community 153|Community 153]]
+- [[_COMMUNITY_Community 154|Community 154]]
+- [[_COMMUNITY_Community 155|Community 155]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `Frontend Design System` - 18 edges
@@ -178,19 +185,19 @@
 ## Surprising Connections (you probably didn't know these)
 - `render_interview()` --calls--> `is_complete()`  [INFERRED]
   src/ui/interview.py → src/interview_engine.py
+- `str` --uses--> `SynthesisError`  [INFERRED]
+  src/ui/synthesis.py → src/synthesis_engine.py
 - `_generate_intelligent_overrides()` --calls--> `search()`  [INFERRED]
   .agent/.shared/ui-ux-pro-max/scripts/design_system.py → .agent/.shared/ui-ux-pro-max/scripts/core.py
 - `_call_llm_with_retry()` --calls--> `call_llm()`  [INFERRED]
   src/interview_engine.py → src/llm_client.py
 - `generate_cluster()` --calls--> `call_llm()`  [INFERRED]
   src/interview_engine.py → src/llm_client.py
-- `render_interview()` --calls--> `generate_cluster()`  [INFERRED]
-  src/ui/interview.py → src/interview_engine.py
 
 ## Import Cycles
 - 1-file cycle: `.agent/scripts/verify_all.py -> .agent/scripts/verify_all.py`
 
-## Communities (150 total, 9 thin omitted)
+## Communities (156 total, 9 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.06
@@ -237,8 +244,8 @@ Cohesion: 0.06
 Nodes (35): 10. Quick Reference, 1. Lottie Animations, 2. GSAP (GreenSock), 3. SVG Animations, 4. 3D CSS Transforms, 5. Particle Effects, 6. Scroll-Driven Animations, 7. Performance Principles (+27 more)
 
 ### Community 11 - "Community 11"
-Cohesion: 0.10
-Nodes (39): Exception, apply_extracted_signals(), _build_canvas_summary(), _build_conversation_history_summary(), _build_dimension_exchanges(), _build_messages(), _build_prior_signals(), _build_qa_pairs() (+31 more)
+Cohesion: 0.07
+Nodes (50): Exception, apply_extracted_signals(), _build_canvas_summary(), _build_conversation_history_summary(), _build_dimension_exchanges(), _build_messages(), _build_prior_signals(), _call_llm_with_retry() (+42 more)
 
 ### Community 12 - "Community 12"
 Cohesion: 0.06
@@ -289,8 +296,8 @@ Cohesion: 0.09
 Nodes (22): Anti-Patterns, Bundle Size, Caching, Core Philosophy, Core Web Vitals Targets (2025), CSS, Images, JavaScript (+14 more)
 
 ### Community 24 - "Community 24"
-Cohesion: 0.09
-Nodes (22): 1. `ui/interview.py` Changes, 1a. Format Routing, 1b. `render_multiple_choice()` — New Visual Design, 1c. `render_multi_select()` — New Function, 1d. Remove `render_scale()`, 2. `prompts.py` Changes, 2a. QUESTION_BANK — scale → multiple_choice, 2b. QUESTION_BANK — add multi_select examples (+14 more)
+Cohesion: 0.08
+Nodes (23): 1.1 `SYNTHESIS` Prompt, 1.2 `CARD_CORRECTION` Prompt, 1. Prompt Engineering, 2. `src/synthesis_engine.py` — Function Specifications, 3. `src/ui/synthesis.py` — UI Specification, 4. `src/main.py` — Changes Required, 5. `tests/test_synthesis_stage.py` — Test Script Design, 6. Edge Cases & Error Handling (+15 more)
 
 ### Community 25 - "Community 25"
 Cohesion: 0.09
@@ -445,8 +452,8 @@ Cohesion: 0.42
 Nodes (10): Any, Path, str, int, analyze_package_json(), count_files(), detect_features(), get_project_root() (+2 more)
 
 ### Community 63 - "Community 63"
-Cohesion: 0.18
-Nodes (10): 2. Emotional Design (Don Norman), 4. Cognitive Load Management, 7. Emotion Color Mapping, 8. Psychology Checklist, Before Launch, Designing for Each Level, Reduction Strategies, Three Levels of Processing (+2 more)
+Cohesion: 0.17
+Nodes (11): 2. Emotional Design (Don Norman), 3. Trust Building System, 7. Emotion Color Mapping, 8. Psychology Checklist, Before Launch, Designing for Each Level, Three Levels of Processing, Trust-Building CSS Patterns (+3 more)
 
 ### Community 64 - "Community 64"
 Cohesion: 0.18
@@ -682,7 +689,7 @@ Nodes (4): 9. LLM Interface Specification, Call Types and Settings, Environment 
 
 ### Community 122 - "Community 122"
 Cohesion: 0.25
-Nodes (7): artifacts_generated, lean_canvas, one_pager, risk_register, conversation_history, risks, stage
+Nodes (7): audio_generated, fellow_founder, skeptical_vc, target_customer, conversation_history, risks, stage
 
 ### Community 123 - "Community 123"
 Cohesion: 0.50
@@ -738,14 +745,42 @@ Nodes (5): solution, description, key_differentiator, mvp_scope, ten_x_claim
 
 ### Community 146 - "Community 146"
 Cohesion: 0.50
-Nodes (4): audio_generated, fellow_founder, skeptical_vc, target_customer
+Nodes (4): artifacts_generated, lean_canvas, one_pager, risk_register
 
 ### Community 148 - "Community 148"
+Cohesion: 0.67
+Nodes (3): 4. Cognitive Load Management, Reduction Strategies, Three Types of Cognitive Load
+
+### Community 149 - "Community 149"
+Cohesion: 0.25
+Nodes (8): synthesis, audience, business_model, competition, market, problem, risks, solution
+
+### Community 150 - "Community 150"
+Cohesion: 0.22
+Nodes (8): Boundaries, Intensity, Output, Persistence, Ponytail, Rules, The ladder, When NOT to be lazy
+
+### Community 151 - "Community 151"
+Cohesion: 0.25
+Nodes (7): Configure Default Mode, Deactivate, Levels, More, Ponytail Help, Skills, Update
+
+### Community 152 - "Community 152"
+Cohesion: 0.40
+Nodes (4): Boundaries, Hunt, Output, Tags
+
+### Community 153 - "Community 153"
+Cohesion: 0.40
+Nodes (4): Boundaries, Honesty boundary, Ponytail Gain, Scoreboard
+
+### Community 154 - "Community 154"
+Cohesion: 0.40
+Nodes (4): Boundaries, Examples, Format, Scoring
+
+### Community 155 - "Community 155"
 Cohesion: 0.50
-Nodes (4): 3. Trust Building System, Trust-Building CSS Patterns, Trust Signal Categories, Trust Signal Placement
+Nodes (3): Boundaries, Output, Scan
 
 ## Knowledge Gaps
-- **1302 isolated node(s):** `bool`, `📋 Overview`, `🏗️ Directory Structure`, `🤖 Agents (20)`, `Frontend & UI` (+1297 more)
+- **1339 isolated node(s):** `bool`, `command`, `args`, `command`, `args` (+1334 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -754,8 +789,10 @@ _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `datetime` connect `Community 1` to `Community 0`, `Community 50`?**
   _High betweenness centrality (0.002) - this node is a cross-community bridge._
+- **Why does `FounderLens — Product Requirements Document` connect `Community 60` to `Community 103`, `Community 72`, `Community 73`, `Community 114`, `Community 120`, `Community 121`, `Community 94`?**
+  _High betweenness centrality (0.001) - this node is a cross-community bridge._
 - **What connects `BM25 ranking algorithm for text search`, `Lowercase, split, remove punctuation, filter short words`, `Build BM25 index from documents` to the rest of the system?**
-  _1353 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _1390 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
   _Cohesion score 0.05974025974025974 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**
@@ -764,5 +801,3 @@ _Questions this graph is uniquely positioned to answer:_
   _Cohesion score 0.04081632653061224 - nodes in this community are weakly interconnected._
 - **Should `Community 3` be split into smaller, more focused modules?**
   _Cohesion score 0.045454545454545456 - nodes in this community are weakly interconnected._
-- **Should `Community 4` be split into smaller, more focused modules?**
-  _Cohesion score 0.046511627906976744 - nodes in this community are weakly interconnected._

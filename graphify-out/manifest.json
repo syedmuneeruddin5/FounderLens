@@ -85,23 +85,23 @@
     "semantic_hash": ""
   },
   "src/interview_engine.py": {
-    "mtime": 1782486556.9538004,
-    "ast_hash": "e1b8815577720f430ddf4420ad01ddac",
+    "mtime": 1782714898.6040487,
+    "ast_hash": "47eff32fbf2fcc2628aa743b1a10e55d",
     "semantic_hash": ""
   },
   "src/llm_client.py": {
-    "mtime": 1782658587.4936104,
-    "ast_hash": "d6a1f16582cc6439251859b6e4faae8c",
+    "mtime": 1782730462.399069,
+    "ast_hash": "15ef95c1f5b001ab4b20e880fa713181",
     "semantic_hash": ""
   },
   "src/main.py": {
-    "mtime": 1782569387.837549,
-    "ast_hash": "9dc509a7735a0a9557ee1089f77b4fc5",
+    "mtime": 1782711836.1987107,
+    "ast_hash": "592d3bbed45666866fde925c03b50be9",
     "semantic_hash": ""
   },
   "src/prompts.py": {
-    "mtime": 1782499016.1416838,
-    "ast_hash": "ce71d71e5bf92f0f5d21fc23cd2bc013",
+    "mtime": 1782728974.9793828,
+    "ast_hash": "85bef55852bbfb67ccfb80427b26e1d7",
     "semantic_hash": ""
   },
   "src/ui/intake.py": {
@@ -110,7 +110,7 @@
     "semantic_hash": ""
   },
   "src/ui/interview.py": {
-    "mtime": 1782531123.292906,
+    "mtime": 1782724972.064185,
     "ast_hash": "1985718f285eb44e996a6b5bdd9402d4",
     "semantic_hash": ""
   },
@@ -655,8 +655,8 @@
     "semantic_hash": ""
   },
   "docs/PRD.md": {
-    "mtime": 1782484462.6174288,
-    "ast_hash": "572eb69cc4e907dcc0477b5ea6abf2b1",
+    "mtime": 1782708833.2414181,
+    "ast_hash": "6a4783e8616161ac01075168a375756e",
     "semantic_hash": ""
   },
   "src/assets/logo.png": {
@@ -674,19 +674,64 @@
     "ast_hash": "11d375319cc1dc46432f7a8af977dcc2",
     "semantic_hash": ""
   },
-  "tests/test_data/canvas.json": {
-    "mtime": 1782703424.422788,
-    "ast_hash": "984b3874776647665f29aa72197aa5aa",
-    "semantic_hash": ""
-  },
-  "tests/test_synthesis_stage.py": {
-    "mtime": 1782703426.4166248,
-    "ast_hash": "416891f01dbce4dafd90ffb8f2dfd470",
-    "semantic_hash": ""
-  },
   "docs/TODOs.md": {
     "mtime": 1782703283.806637,
     "ast_hash": "e4d62208dd355d65716d33ee9fdebca6",
+    "semantic_hash": ""
+  },
+  "src/synthesis_engine.py": {
+    "mtime": 1782731391.5780697,
+    "ast_hash": "a712115b4a6b4e6ccb7d4edaf3fa8449",
+    "semantic_hash": ""
+  },
+  "src/test_data/canvas.json": {
+    "mtime": 1782711850.9543355,
+    "ast_hash": "83912104e4a9891cbe695478a5dfe972",
+    "semantic_hash": ""
+  },
+  "src/test_synthesis_stage.py": {
+    "mtime": 1782712923.725339,
+    "ast_hash": "9ea7efa39d604f993474ed018492ab4b",
+    "semantic_hash": ""
+  },
+  "src/ui/synthesis.py": {
+    "mtime": 1782725963.6116571,
+    "ast_hash": "1bd92f63befdc9566d9459fb1b39d11a",
+    "semantic_hash": ""
+  },
+  ".agent/skills/ponytail-audit/SKILL.md": {
+    "mtime": 1782713307.5911996,
+    "ast_hash": "2a757432defa9d63639a3aca3bbbf23a",
+    "semantic_hash": ""
+  },
+  ".agent/skills/ponytail-debt/SKILL.md": {
+    "mtime": 1782713307.6036534,
+    "ast_hash": "33f49652fe513cf08082e9bcf8e2ecf2",
+    "semantic_hash": ""
+  },
+  ".agent/skills/ponytail-gain/SKILL.md": {
+    "mtime": 1782713307.61757,
+    "ast_hash": "e0090358fafc0a4b01716b88399e8405",
+    "semantic_hash": ""
+  },
+  ".agent/skills/ponytail-help/SKILL.md": {
+    "mtime": 1782713307.6313894,
+    "ast_hash": "b47db517327d05594bc07aa6d7003526",
+    "semantic_hash": ""
+  },
+  ".agent/skills/ponytail-review/SKILL.md": {
+    "mtime": 1782713307.6433966,
+    "ast_hash": "438e2414888145bc0108fa63f64314fd",
+    "semantic_hash": ""
+  },
+  ".agent/skills/ponytail/SKILL.md": {
+    "mtime": 1782713307.6564841,
+    "ast_hash": "31ee4251674290fdaaecf05d487dcf46",
+    "semantic_hash": ""
+  },
+  "docs/FEATURE.md": {
+    "mtime": 1782711670.5126302,
+    "ast_hash": "37bd3869f0cc8948caf3a75dd5f198a6",
     "semantic_hash": ""
   }
 }

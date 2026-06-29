@@ -70,6 +70,7 @@ def _execute_with_fallback(call_func, kwargs, primary_model, fallback_model="ope
     try:
         client = _get_client("groq")
         if client:
+            print('Using Groq')
             return call_func(client, primary_model, **kwargs)
     except Exception as e:
         print("\033[93m" + f"Primary LLM failed ({type(e).__name__}: {e}). Falling back to OpenRouter..." + "\033[0m")
@@ -78,6 +79,7 @@ def _execute_with_fallback(call_func, kwargs, primary_model, fallback_model="ope
     # Try fallback (OpenRouter)
     try:
         client = _get_client("openrouter")
+        print("Using OpenRouter")
         if client:
             return call_func(client, fallback_model, **kwargs)
     except openai.RateLimitError as e:
@@ -91,7 +93,7 @@ def _execute_with_fallback(call_func, kwargs, primary_model, fallback_model="ope
         
     return None
 
-def call_llm(messages, json_mode=False, model="openai/gpt-oss-120b", temperature=None):
+def call_llm(messages, json_mode=False, model="openai/gpt-oss-120b", temperature=None, max_tokens=None):
     # TEMP: Remove temporary logging later
     logger.info("LLM Input (call_llm):\n%s", json.dumps(messages, indent=2))
     
@@ -101,6 +103,8 @@ def call_llm(messages, json_mode=False, model="openai/gpt-oss-120b", temperature
     }
     if temperature is not None:
         kwargs["temperature"] = temperature
+    if max_tokens is not None:
+        kwargs["max_tokens"] = max_tokens
         
     def _do_call(client, req_model, **kw):
         return client.chat.completions.create(model=req_model, **kw)
@@ -113,7 +117,7 @@ def call_llm(messages, json_mode=False, model="openai/gpt-oss-120b", temperature
         return content
     return None
 
-def call_llm_stream(messages, json_mode=False, model="openai/gpt-oss-120b", temperature=None):
+def call_llm_stream(messages, json_mode=False, model="openai/gpt-oss-120b", temperature=None, max_tokens=None):
     # TEMP: Remove temporary logging later
     logger.info("LLM Input (call_llm_stream):\n%s", json.dumps(messages, indent=2))
     
@@ -124,6 +128,8 @@ def call_llm_stream(messages, json_mode=False, model="openai/gpt-oss-120b", temp
     }
     if temperature is not None:
         kwargs["temperature"] = temperature
+    if max_tokens is not None:
+        kwargs["max_tokens"] = max_tokens
         
     def _do_call(client, req_model, **kw):
         return client.chat.completions.create(model=req_model, **kw)

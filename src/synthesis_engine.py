@@ -18,7 +18,7 @@ _CARD_GROUPS = {
 def _generate_schema_template(canvas: dict, groups=None) -> dict:
     template = {}
     exclude = {"raw_input", "one_liner"}
-    all_groups = groups or ["idea", "audience", "market", "solution", "competition", "business_model", "founder"]
+    all_groups = groups or ["idea", "audience", "market", "solution", "competition", "business_model", "founder", "risks"]
     
     for g in all_groups:
         if g == "risks":
@@ -66,7 +66,7 @@ def extract_canvas(canvas: dict) -> dict:
     
     for attempt in range(3):
         try:
-            response = call_llm(messages, json_mode=True, temperature=0.2)
+            response = call_llm(messages, json_mode=True, temperature=0.3, max_tokens=4096)
             if not response:
                 raise SynthesisError("LLM returned empty response")
             
