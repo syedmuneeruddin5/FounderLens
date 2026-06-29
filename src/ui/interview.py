@@ -5,6 +5,7 @@ from interview_engine import (
     evaluate_cluster,
     is_complete,
 )
+from llm_client import RateLimitExceededError
 
 def _render_question_header(question, question_number=None):
     # Renders the mentor-style question card header common to all input types
@@ -25,8 +26,7 @@ def _render_question_header(question, question_number=None):
 
 
 def _render_submit_button(label="Submit Answer"):
-    # Renders the shared submit CTA and returns True when clicked
-    st.markdown("<div style='margin-top: 1.2rem;'></div>", unsafe_allow_html=True)
+    st.write("")
     return st.button(label, type="primary", use_container_width=True)
 
 
@@ -59,51 +59,93 @@ def render_open_text( question, key, placeholder="Share your thoughts here...", 
 # INPUT TYPE 2: multiple_choice
 # ─────────────────────────────────────────────
 
-def render_multiple_choice( question, options, key, question_number=None, helper_text=None):
-    
-    # Renders a pill-style multiple-choice question panel
-    # Used for: questions with a bounded, well-known answer space — e.g. revenue model type, willingness to pay, unfair advantage type.
-    # Rendered as `st.pills` (single-select) for a modern, tactile feel that avoids the visual weight of a radio group.
-    # Example PRD questions: 1.4, 2.2, 3.2, 5.2, 5.3, 6.1, 6.2, 6.3, 7.3
+def render_multiple_choice(question, options, key, question_number=None, helper_text=None):
     _render_question_header(question, question_number)
-
     if helper_text:
         st.caption(helper_text)
 
-    selected = st.pills( label="Choose one", options=options, key=key, selection_mode="single", label_visibility="collapsed")
+    selection = st.radio(
+        label="Select one",
+        options=options,
+        key=f"{key}_radio",
+        label_visibility="collapsed"
+    )
+
+    other_val = ""
+    if selection == "Other":
+        other_val = st.text_input(
+            label="Please specify:",
+            key=f"{key}_other_input",
+            placeholder="Please specify..."
+        )
 
     submitted = _render_submit_button()
-
     if submitted:
-        if selected is None:
+        if selection is None:
             st.warning("Please select one of the options above.")
             return None
-        return selected
-
+        if selection == "Other":
+            if not other_val or not other_val.strip():
+                st.warning("Please specify your answer for 'Other'.")
+                return None
+            return f"Other: {other_val.strip()}"
+        return selection
     return None
 
-def render_scale(question, options, key, question_number=None, helper_text=None):
-    # Renders a segmented-control scale question panel
-    # Used for: frequency, intensity, or ordered-spectrum answers where the ordered
-    # nature of the scale should feel natural (e.g. Daily → Rarely, Strong → None).
-    # Rendered as `st.segmented_control` — a horizontally ordered button group that
-    # communicates the ordered spectrum more clearly than pills or a dropdown.
-    # Example PRD questions: 1.2 (Daily / Weekly / Monthly / Rarely)
+
+# ─────────────────────────────────────────────
+# INPUT TYPE 3: multi_select
+# ─────────────────────────────────────────────
+
+def render_multi_select(question, options, key, question_number=None, helper_text=None):
+    # Renders a multi-select question panel using st.pills (multi mode).
+    # Returns a list of selected strings, or None if nothing is selected.
+    # Requires Streamlit >= 1.32. Falls back to st.multiselect if unavailable.
     _render_question_header(question, question_number)
 
     if helper_text:
         st.caption(helper_text)
 
-    st.markdown("<div style='margin-bottom: 0.4rem;'></div>", unsafe_allow_html=True)
+    try:
+        selected = st.pills(
+            label="Select all that apply",
+            options=options,
+            selection_mode="multi",
+            key=key,
+            label_visibility="collapsed",
+        )
+    except TypeError:
+        # Fallback: older Streamlit without selection_mode="multi"
+        selected = st.multiselect(
+            label="Select all that apply",
+            options=options,
+            key=key,
+            label_visibility="collapsed",
+        )
 
-    selected = st.segmented_control( label="Select frequency", options=options, key=key, label_visibility="collapsed")
+    other_val = ""
+    if selected and "Other" in selected:
+        other_val = st.text_input(
+            label="Please specify for 'Other':",
+            key=f"{key}_other_input",
+            placeholder="Please specify..."
+        )
 
     submitted = _render_submit_button()
 
     if submitted:
-        if selected is None:
-            st.warning("Please select a point on the scale above.")
+        if not selected:
+            st.warning("Please select at least one option.")
             return None
+        if "Other" in selected:
+            if not other_val or not other_val.strip():
+                st.warning("Please specify your answer for 'Other'.")
+                return None
+            processed_selected = [
+                f"Other: {other_val.strip()}" if opt == "Other" else opt
+                for opt in selected
+            ]
+            return processed_selected
         return selected
 
     return None
@@ -149,15 +191,15 @@ def _dispatch_question(question_dict, key, question_number):
     elif fmt == "multiple_choice":
         return render_multiple_choice(
             question=q,
-            options=question_dict.get("options", []),
+            options=question_dict.get("options") or [],
             key=key,
             question_number=question_number,
             helper_text=question_dict.get("helper_text"),
         )
-    elif fmt == "scale":
-        return render_scale(
+    elif fmt == "multi_select":
+        return render_multi_select(
             question=q,
-            options=question_dict.get("options", []),
+            options=question_dict.get("options") or [],
             key=key,
             question_number=question_number,
             helper_text=question_dict.get("helper_text"),
@@ -172,6 +214,15 @@ def _dispatch_question(question_dict, key, question_number):
             no_label=question_dict.get("no_label") or "No",
         )
     else:
+        # Safety guard: if AI returns 'scale' despite prompt, treat as multiple_choice
+        if fmt == "scale":
+            return render_multiple_choice(
+                question=q,
+                options=question_dict.get("options") or [],
+                key=key,
+                question_number=question_number,
+                helper_text=question_dict.get("helper_text"),
+            )
         st.error(f"Unknown question format: {fmt}")
         return None
 
@@ -192,6 +243,9 @@ def render_interview():
         with st.spinner("Preparing your first question..."):
             try:
                 cluster = generate_cluster(canvas)
+            except RateLimitExceededError as e:
+                st.error(str(e))
+                return
             except Exception as e:
                 st.error(f"Couldn't generate the first question. Please refresh and try again.\n\n_{e}_")
                 return
@@ -231,22 +285,27 @@ def render_interview():
     with st.spinner("Thinking about your answers..."):
         try:
             result = evaluate_cluster(canvas, cluster)
+        except RateLimitExceededError as e:
+            st.error(str(e))
+            return
         except Exception as e:
             st.error(f"Something went wrong evaluating your answers. Please refresh and try again.\n\n_{e}_")
             return
 
     # Append all Q&A to conversation_history
+    # multi_select answers are lists — join to flat string for history consistency
     for i, q in enumerate(cluster["questions"]):
+        raw_answer = cluster["answers"][i]
+        answer_str = ", ".join(raw_answer) if isinstance(raw_answer, list) else raw_answer
         canvas["conversation_history"].append({
             "dimension": cluster["dimension"],
             "question": q["question"],
             "question_format": q["format"],
-            "answer": cluster["answers"][i],
+            "answer": answer_str,
             "probe_triggered": cluster.get("is_probe", False),
         })
 
-    # Update dimension coverage
-    canvas["dimensions_covered"][result["dimension"]] = result.get("covered", False)
+    # dimensions_covered is updated by evaluate_cluster inside the engine — no UI write needed
 
     # Archive this cluster
     st.session_state.completed_clusters.append(cluster)
@@ -258,7 +317,8 @@ def render_interview():
         st.rerun()
         return
 
-    if result.get("probe_needed"):
+    # Only probe once per dimension — if this cluster was already a probe, move on
+    if result.get("probe_needed") and not cluster.get("is_probe"):
         with st.spinner("Following up on something you mentioned..."):
             try:
                 probe = generate_probe_cluster(
@@ -266,19 +326,35 @@ def render_interview():
                     result["dimension"],
                     result.get("probe_reason", ""),
                 )
+            except RateLimitExceededError as e:
+                st.error(str(e))
+                return
             except Exception as e:
                 st.error(f"Couldn't generate the follow-up question. Please refresh and try again.\n\n_{e}_")
                 return
-        st.session_state.current_cluster = probe
-        st.rerun()
-        return
-
-    # Move to next dimension
-    with st.spinner("Moving to the next topic..."):
-        try:
-            next_cluster = generate_cluster(canvas)
-        except Exception as e:
-            st.error(f"Couldn't generate the next question. Please refresh and try again.\n\n_{e}_")
+        if probe is None:
+            # Engine auto-covered the dimension (zero questions needed) — fall through to next
+            pass
+        else:
+            st.session_state.current_cluster = probe
+            st.rerun()
             return
+
+    # Move to next dimension (loop in case generate_cluster auto-covers and returns None)
+    with st.spinner("Moving to the next topic..."):
+        next_cluster = None
+        while next_cluster is None:
+            if is_complete(canvas):
+                canvas["stage"] = "synthesis"
+                st.rerun()
+                return
+            try:
+                next_cluster = generate_cluster(canvas)
+            except RateLimitExceededError as e:
+                st.error(str(e))
+                return
+            except Exception as e:
+                st.error(f"Couldn't generate the next question. Please refresh and try again.\n\n_{e}_")
+                return
     st.session_state.current_cluster = next_cluster
     st.rerun()

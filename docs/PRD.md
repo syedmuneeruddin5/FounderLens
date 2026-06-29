@@ -224,6 +224,16 @@ canvas = {
         # }
     ],
 
+    "synthesis": {
+        "problem": None,         # str — narrative paragraph for The Problem card
+        "audience": None,        # str — narrative paragraph for Target Audience card
+        "market": None,          # str — narrative paragraph for Market & Timing card
+        "solution": None,        # str — narrative paragraph for Your Solution card
+        "competition": None,     # str — narrative paragraph for Competition card
+        "business_model": None,  # str — narrative paragraph for Business Model card
+        "risks": None            # str — narrative paragraph for Risks & Assumptions card
+    },
+
     "dimensions_covered": {
         "problem_discovery": False,
         "target_audience": False,
@@ -257,7 +267,7 @@ canvas = {
 | `conversation_history` | Stage 2 — one entry per answer per cluster question | Synthesis call |
 | `dimensions_covered` | Stage 2 — updated after each cluster evaluation | Stage 2 exit condition |
 | All field groups (draft) | Stage 2 — from `extracted_signals` per cluster evaluation | Later cluster generation prompts |
-| All field groups (authoritative) | Synthesis call (post-Stage-2) | Stage 3 cards, Stage 4 artifacts |
+| All field groups & `synthesis` paragraphs | Synthesis call (post-Stage-2) | Stage 3 cards (paragraphs), Stage 4 artifacts (fields) |
 | `artifacts_generated` | Stage 4 — flipped to True on generation | UI download status |
 | `audio_generated` | Stage 5 — flipped to True on generation | UI audio player status |
 
@@ -410,6 +420,10 @@ cluster = {
 - Add `placeholder` when a concrete example would clarify the expected answer format — make it feel real and specific to their idea
 - For `yes_no`, write `yes_label` and `no_label` that are specific to the question context (e.g. "Seen it firsthand" / "Based on assumption") — not generic "Yes" / "No"
 - Omit `helper_text` and `placeholder` when the question is clear without them — do not overuse
+
+**Write-in Option Rules:**
+- If an option for a write-in answer is provided in `multiple_choice` or `multi_select`, the exact label `"Other"` (case-sensitive) must be used.
+- The UI detects this label and renders a text input. The returned answer is formatted as `"Other: <user_answer>"` which is stored directly in `conversation_history` as a flat string.
 
 ---
 
@@ -663,32 +677,34 @@ Both are well within a 30 requests/minute rate limit even if the interview runs 
 
 ### Stage 3 — Synthesis Review
 
-**Purpose:** Extract the authoritative FounderCanvas from the full conversation in one structured LLM call. Render it as 7 editable cards. Let the founder correct any misunderstandings before artifact generation.
+**Purpose:** Extract the authoritative FounderCanvas from the full conversation in one structured LLM call. This call simultaneously populates the underlying structured fields (for downstream artifacts) AND generates 7 narrative paragraphs. Render these paragraphs as 7 editable cards. Let the founder correct any misunderstandings before artifact generation.
 
 **Synthesis Call (runs immediately when stage becomes "synthesis" — no UI shown during this):**
 - Input: full `conversation_history` array + FounderCanvas schema
-- Prompt: "Extract all fields from this conversation into this exact schema. Use null where absent — do not invent."
-- Output: fully populated FounderCanvas field groups — overwrites all draft values from Stage 2
+- Prompt: "Extract all fields from this conversation into this exact schema, and generate a narrative summary paragraph for each of the 7 dimensions. Use null where absent — do not invent."
+- Output: fully populated FounderCanvas field groups AND `synthesis` paragraphs — overwrites all draft values from Stage 2
 - Canvas updated in session_state, `stage = "review"`, Streamlit reruns into Stage 3 UI
 
 **Stage 3 UI — 7 Cards:**
+Instead of displaying structured fields (like a form), the UI displays the generated narrative paragraph from the `synthesis` object.
 
-| Card | Fields Displayed |
-|---|---|
-| The Problem | `idea.problem`, `audience.pain_description`, `idea.why_now` |
-| Target Audience | `audience.primary_segment`, `audience.early_adopter_profile`, `audience.willingness_to_pay` |
-| Market & Timing | `market.size_bucket`, `market.timing_signal`, `market.tam_estimate` |
-| Your Solution | `solution.description`, `solution.key_differentiator`, `solution.ten_x_claim` |
-| Competition | `competition.alternatives`, `competition.differentiation`, `competition.unfair_advantage` |
-| Business Model | `business_model.revenue_type`, `business_model.who_pays`, `business_model.price_bucket`, `business_model.channels` |
-| Risks & Assumptions | `risks[]` — each shown with assumption, risk_level, validation_method |
+| Card | Paragraph Displayed | Underlying Fields (Hidden) |
+|---|---|---|
+| The Problem | `synthesis.problem` | `idea.problem`, `audience.pain_description`, `idea.why_now` |
+| Target Audience | `synthesis.audience` | `audience.primary_segment`, `audience.early_adopter_profile`, `audience.willingness_to_pay` |
+| Market & Timing | `synthesis.market` | `market.size_bucket`, `market.timing_signal`, `market.tam_estimate` |
+| Your Solution | `synthesis.solution` | `solution.description`, `solution.key_differentiator`, `solution.ten_x_claim` |
+| Competition | `synthesis.competition` | `competition.alternatives`, `competition.differentiation`, `competition.unfair_advantage` |
+| Business Model | `synthesis.business_model` | `business_model.revenue_type`, `business_model.who_pays`, `business_model.price_bucket`, `business_model.channels` |
+| Risks & Assumptions | `synthesis.risks` | `risks[]` |
 
 **Edit Mechanism:**
-- Each card has an Edit button
-- Founder types correction in a text input below the card
-- LLM call interprets the correction, returns updated field values for that card only
-- Canvas updated in session_state for the relevant fields
-- Card re-renders immediately — no confirmation step
+- Each card has an Edit button.
+- Founder types a conversational correction in a text input below the card.
+- LLM call interprets the correction against the current `synthesis` paragraph and underlying fields.
+- **Output**: Returns an updated `synthesis` paragraph AND the updated structured field values for that card only.
+- Canvas updated in session_state for both the paragraph and the relevant fields.
+- Card re-renders immediately showing the new paragraph — no confirmation step.
 
 **Exit Condition:** Founder clicks "Looks good — generate my artifacts."
 

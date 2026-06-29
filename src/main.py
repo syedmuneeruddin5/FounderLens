@@ -1,6 +1,7 @@
 import streamlit as st
 from ui.intake import render_intake
 from ui.interview import render_interview
+from ui.synthesis import render_synthesis
 
 st.set_page_config(
     page_title="FounderLens",
@@ -96,11 +97,21 @@ if "canvas" not in st.session_state:
         # {
         #   "dimension": str,        — which of the 7 dimensions this exchange targets
         #   "question": str,         — exact question shown to the founder
-        #   "question_format": str,  — open_text | multiple_choice | scale | yes_no
+        #   "question_format": str,  — open_text | multiple_choice | multi_select | yes_no
         #   "answer": str,           — founder's exact answer
         #   "probe_triggered": bool  — whether a follow-up probe was asked next
         # }
     ],
+
+    "synthesis": {
+        "problem": None,
+        "audience": None,
+        "market": None,
+        "solution": None,
+        "competition": None,
+        "business_model": None,
+        "risks": None
+    },
 
     "dimensions_covered": {
         "problem_discovery": False,
@@ -131,12 +142,7 @@ if st.session_state.canvas["stage"] == "intake":
 elif st.session_state.canvas["stage"] == "interview":
     render_interview()
 elif st.session_state.canvas["stage"] == "synthesis":
-    st.write("Synthesis Stage")
-    st.write(st.session_state.canvas["conversation_history"])
-    st.write(st.session_state.canvas)
-    st.write(st.session_state.completed_clusters)
-elif st.session_state.canvas["stage"] == "review":
-    st.write("Review Stage")
+    render_synthesis()
 elif st.session_state.canvas["stage"] == "complete":
     st.write("Complete Stage")
 

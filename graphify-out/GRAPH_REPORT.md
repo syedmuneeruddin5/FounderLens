@@ -5,12 +5,12 @@
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 2056 nodes · 2120 edges · 150 communities (141 shown, 9 thin omitted)
+- 2032 nodes · 2096 edges · 150 communities (141 shown, 9 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 13 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5d209807`
+- Built from commit: `948b13a7`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -269,8 +269,8 @@ Cohesion: 0.07
 Nodes (27): 10. Anti-Patterns, 1. MITRE ATT&CK Phases, 2. Reconnaissance Principles, 3. Initial Access Vectors, 4. Privilege Escalation Principles, 5. Defense Evasion Principles, 6. Lateral Movement Principles, 7. Active Directory Attacks (+19 more)
 
 ### Community 19 - "Community 19"
-Cohesion: 0.07
-Nodes (29): 1. AGENT & SKILL PROTOCOL, 1. Modular Skill Loading Protocol, 2. Enforcement Protocol, 2. UNIVERSAL RULES (TIER 0), 3. CODE RULES (TIER 1), 4. QUICK REFERENCE, ⚠️ AGENT ROUTING CHECKLIST (MANDATORY BEFORE EVERY CODE/DESIGN RESPONSE), Agents & Skills (+21 more)
+Cohesion: 0.33
+Nodes (5): 1. AGENT & SKILL PROTOCOL, 2. UNIVERSAL RULES (TIER 0), 3. CODE RULES (TIER 1), 4. QUICK REFERENCE, GEMINI.md - AG Kit
 
 ### Community 20 - "Community 20"
 Cohesion: 0.08
@@ -445,8 +445,8 @@ Cohesion: 0.42
 Nodes (10): Any, Path, str, int, analyze_package_json(), count_files(), detect_features(), get_project_root() (+2 more)
 
 ### Community 63 - "Community 63"
-Cohesion: 0.17
-Nodes (11): 2. Emotional Design (Don Norman), 3. Trust Building System, 7. Emotion Color Mapping, 8. Psychology Checklist, Before Launch, Designing for Each Level, Three Levels of Processing, Trust-Building CSS Patterns (+3 more)
+Cohesion: 0.18
+Nodes (10): 2. Emotional Design (Don Norman), 4. Cognitive Load Management, 7. Emotion Color Mapping, 8. Psychology Checklist, Before Launch, Designing for Each Level, Reduction Strategies, Three Levels of Processing (+2 more)
 
 ### Community 64 - "Community 64"
 Cohesion: 0.18
@@ -741,11 +741,11 @@ Cohesion: 0.50
 Nodes (4): audio_generated, fellow_founder, skeptical_vc, target_customer
 
 ### Community 148 - "Community 148"
-Cohesion: 0.67
-Nodes (3): 4. Cognitive Load Management, Reduction Strategies, Three Types of Cognitive Load
+Cohesion: 0.50
+Nodes (4): 3. Trust Building System, Trust-Building CSS Patterns, Trust Signal Categories, Trust Signal Placement
 
 ## Knowledge Gaps
-- **1321 isolated node(s):** `bool`, `command`, `args`, `command`, `args` (+1316 more)
+- **1302 isolated node(s):** `bool`, `📋 Overview`, `🏗️ Directory Structure`, `🤖 Agents (20)`, `Frontend & UI` (+1297 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -755,7 +755,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `datetime` connect `Community 1` to `Community 0`, `Community 50`?**
   _High betweenness centrality (0.002) - this node is a cross-community bridge._
 - **What connects `BM25 ranking algorithm for text search`, `Lowercase, split, remove punctuation, filter short words`, `Build BM25 index from documents` to the rest of the system?**
-  _1372 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _1353 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
   _Cohesion score 0.05974025974025974 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**

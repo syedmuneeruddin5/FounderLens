@@ -8,217 +8,102 @@ from prompts import (
     QUESTION_BANK,
 )
 
-DIMENSION_ORDER = [
-    "problem_discovery",
-    "target_audience",
-    "market_timing",
-    "solution_pressure",
-    "competitive_reality",
-    "business_model",
-    "founder_market_fit_risk",
-]
-
-# Canvas field groups that each dimension primarily targets — used in build_prior_signals
-DIMENSION_FIELDS = {
-    "problem_discovery":        ["idea", "audience"],
-    "target_audience":          ["audience"],
-    "market_timing":            ["market"],
-    "solution_pressure":        ["solution"],
-    "competitive_reality":      ["competition"],
-    "business_model":           ["business_model"],
-    "founder_market_fit_risk":  ["founder", "risks"],
+# The authoritative mapping of dimension to the canvas fields it cares about.
+# Used for generating prompt context and checking completion.
+DIMENSION_MAPPING = {
+    "problem_discovery":       {"idea": ["problem"], "audience": ["pain_description"]},
+    "target_audience":         {"audience": ["primary_segment", "early_adopter_profile"]},
+    "market_timing":           {"market": ["timing_signal", "size_bucket"]},
+    "solution_pressure":       {"solution": ["description", "key_differentiator", "ten_x_claim"]},
+    "competitive_reality":     {"competition": ["alternatives", "differentiation"]},
+    "business_model":          {"business_model": ["revenue_type", "who_pays", "price_bucket"]},
+    "founder_market_fit_risk": {"founder": ["background_relevance", "validation_done"], "risks": []},
 }
+
+DIMENSION_ORDER = list(DIMENSION_MAPPING.keys())
 
 
 # ─── Internal Helpers ─────────────────────────────────────────────────────────
 
 def _build_canvas_summary(canvas):
-    # Compact readable string of non-null canvas fields — skips conversation_history
-    lines = []
-    field_labels = {
-        "idea": {
-            "problem": "Problem",
-            "one_liner": "One-liner",
-            "solution": "Solution",
-            "why_now": "Why now",
-        },
-        "audience": {
-            "primary_segment": "Primary segment",
-            "early_adopter_profile": "Early adopter",
-            "pain_description": "Pain description",
-            "current_alternatives": "Current alternatives",
-            "willingness_to_pay": "Willingness to pay",
-        },
-        "market": {
-            "tam_estimate": "TAM estimate",
-            "size_bucket": "Market size",
-            "timing_signal": "Timing signal",
-            "market_signal_strength": "Signal strength",
-        },
-        "solution": {
-            "description": "Solution description",
-            "key_differentiator": "Key differentiator",
-            "ten_x_claim": "10x claim",
-            "mvp_scope": "MVP scope",
-        },
-        "competition": {
-            "alternatives": "Alternatives",
-            "alternatives_shortfall": "Why alternatives fall short",
-            "differentiation": "Differentiation",
-            "unfair_advantage": "Unfair advantage",
-            "advantage_type": "Advantage type",
-        },
-        "business_model": {
-            "revenue_type": "Revenue type",
-            "who_pays": "Who pays",
-            "price_bucket": "Price range",
-            "cost_structure": "Cost structure",
-            "channels": "Channels",
-            "key_metrics": "Key metrics",
-        },
-        "founder": {
-            "background_relevance": "Founder background",
-            "known_vs_guessed": "Known vs guessed",
-            "validation_done": "Validation done",
-            "validation_plan": "Validation plan",
-        },
-    }
-
-    for group, fields in field_labels.items():
-        group_data = canvas.get(group, {})
-        for key, label in fields.items():
-            val = group_data.get(key)
-            if val is not None:
-                if isinstance(val, list):
-                    val = ", ".join(val) if val else None
-                if val:
-                    lines.append(f"{label}: {val}")
-
-    risks = canvas.get("risks", [])
-    for r in risks:
-        lines.append(f"Risk: {r.get('assumption')} [{r.get('risk_level')}]")
-
-    return "\n".join(lines) if lines else "No information captured yet."
-
+    summary = {k: v for k, v in canvas.items() if k != "conversation_history"}
+    return json.dumps(summary, indent=2)
 
 def _build_conversation_history_summary(canvas):
-    history = canvas.get("conversation_history", [])
-    if not history:
-        return "No conversation yet."
-    lines = []
-    for entry in history:
-        lines.append(f"[{entry['dimension']}] Q: {entry['question']}\nA: {entry['answer']}")
-    return "\n\n".join(lines)
+    return json.dumps(canvas.get("conversation_history", []), indent=2)
 
-
-def _build_qa_pairs(cluster):
-    pairs = []
-    for q, a in zip(cluster["questions"], cluster["answers"]):
-        pairs.append({
-            "question": q["question"],
-            "format": q["format"],
-            "answer": a,
-        })
-    return pairs
-
-
-def _format_qa_pairs(pairs):
-    lines = []
-    for i, p in enumerate(pairs, 1):
-        lines.append(f"Q{i} ({p['format']}): {p['question']}\nA: {p['answer']}")
-    return "\n\n".join(lines)
-
+def _format_qa_pairs(cluster):
+    pairs = [{"question": q["question"], "format": q["format"], "answer": a} for q, a in zip(cluster["questions"], cluster["answers"])]
+    return json.dumps(pairs, indent=2)
 
 def _build_prior_signals(canvas, dimension):
-    # Pull current non-null canvas values for fields relevant to this dimension
-    groups = DIMENSION_FIELDS.get(dimension, [])
-    lines = []
-    for group in groups:
-        if group == "risks":
-            for r in canvas.get("risks", []):
-                lines.append(f"Risk: {r.get('assumption')} [{r.get('risk_level')}]")
-        else:
-            group_data = canvas.get(group, {})
-            for k, v in group_data.items():
-                if v is not None:
-                    if isinstance(v, list):
-                        v = ", ".join(v) if v else None
-                    if v:
-                        lines.append(f"{k}: {v}")
-    return "\n".join(lines) if lines else "Nothing known yet."
-
+    groups = list(DIMENSION_MAPPING.get(dimension, {}).keys())
+    signals = {g: canvas.get(g) for g in groups}
+    return json.dumps(signals, indent=2)
 
 def _build_dimension_exchanges(canvas, dimension):
-    # Q&A entries from conversation_history for a specific dimension
     history = canvas.get("conversation_history", [])
     entries = [e for e in history if e["dimension"] == dimension]
-    if not entries:
-        return "No prior exchanges for this dimension."
-    lines = []
-    for e in entries:
-        lines.append(f"Q: {e['question']}\nA: {e['answer']}")
-    return "\n\n".join(lines)
-
+    return json.dumps(entries, indent=2)
 
 def _format_question_bank(dimension):
-    bank = QUESTION_BANK.get(dimension, {})
-    lines = [
-        f"Goal: {bank.get('goal', '')}",
-        f"Core fields to cover: {', '.join(bank.get('core_fields', []))}",
-        "Reference questions (do not copy verbatim):",
-    ]
-    for i, q in enumerate(bank.get("seed_questions", []), 1):
-        opts = f" [options: {', '.join(q['options'])}]" if "options" in q else ""
-        lines.append(f"  {i}. [{q['format']}]{opts} {q['q']}")
-    lines.append("Probe triggers (conditions that suggest a follow-up is needed):")
-    for t in bank.get("probe_triggers", []):
-        lines.append(f"  - {t}")
-    return "\n".join(lines)
-
+    return json.dumps(QUESTION_BANK.get(dimension, {}), indent=2)
 
 def _format_dimensions_covered(canvas):
-    covered = canvas.get("dimensions_covered", {})
-    lines = []
-    for dim in DIMENSION_ORDER:
-        status = "✓ covered" if covered.get(dim) else "✗ not yet covered"
-        lines.append(f"  {dim}: {status}")
-    return "\n".join(lines)
+    return json.dumps(canvas.get("dimensions_covered", {}), indent=2)
 
 
-def _parse_json_with_retry(raw, messages, json_mode):
-    # Try parse; on failure retry once with a clarification appended
-    try:
-        return json.loads(raw)
-    except (json.JSONDecodeError, TypeError):
-        pass
-
-    retry_messages = messages + [
-        {"role": "assistant", "content": raw or ""},
-        {"role": "user", "content": "Your previous response was not valid JSON. Return JSON only — no explanation, no markdown fences."},
-    ]
-    raw2 = call_llm(retry_messages, json_mode=json_mode)
-    try:
-        return json.loads(raw2)
-    except (json.JSONDecodeError, TypeError):
-        raise ValueError("LLM returned invalid JSON after two attempts.")
+def _is_dimension_satisfied(canvas, dimension):
+    for group, fields in DIMENSION_MAPPING.get(dimension, {}).items():
+        if group == "risks":
+            if not canvas.get("risks"): return False
+            continue
+        for field in fields:
+            value = canvas.get(group, {}).get(field)
+            if value is None or value == "" or value == []:
+                return False
+    return True
 
 
 def _validate_cluster(cluster):
     if not isinstance(cluster, dict):
         raise ValueError("Cluster is not a dict.")
     if not cluster.get("questions"):
-        raise ValueError("Cluster has no questions.")
-    for q in cluster["questions"]:
+        raise ValueError("questions array is empty — you must generate at least one question for this dimension.")
+    for q in cluster.get("questions", []):
         if not q.get("question") or not q.get("format"):
             raise ValueError(f"Malformed question in cluster: {q}")
+        # Replace any stray 'scale' format with 'multiple_choice' as a safety guard
+        if q["format"] == "scale":
+            q["format"] = "multiple_choice"
+            # Inject fallback options so the next check doesn't crash
+            if not q.get("options"):
+                q["options"] = ["Low", "Medium", "High"]
+        if q["format"] in ("multiple_choice", "multi_select") and not q.get("options"):
+            raise ValueError(f"Question with format '{q['format']}' is missing options: {q['question']}")
 
 
-def _finalize_cluster(cluster):
-    # Ensure runtime fields are set before returning
-    n = len(cluster["questions"])
-    cluster["answers"] = [None] * n
+def _finalize_cluster(cluster, dimension):
+    cluster["dimension"] = dimension  # Always enforce — never trust the LLM alone
+    cluster["answers"] = [None] * len(cluster["questions"])
     cluster["current_index"] = 0
     return cluster
+
+
+def _call_llm_with_retry(messages, temperature, context_label):
+    for attempt in range(2):
+        raw = call_llm(messages, json_mode=True, temperature=temperature)
+        try:
+            cluster = json.loads(raw)
+            _validate_cluster(cluster)
+            return cluster
+        except (json.JSONDecodeError, ValueError) as e:
+            messages = list(messages) + [
+                {"role": "assistant", "content": raw},
+                {"role": "user", "content": f"Your response had a formatting error: {e}. Please fix it and return valid JSON only."},
+            ]
+            last_error = e
+    raise ValueError(f"LLM failed to produce a valid cluster for '{context_label}' after 2 attempts. Last error: {last_error}")
 
 
 def _build_messages(canvas, user_content):
@@ -235,7 +120,7 @@ def _build_messages(canvas, user_content):
 # ─── Public Functions ─────────────────────────────────────────────────────────
 
 def get_next_dimension(canvas):
-    covered = canvas.get("dimensions_covered", {})
+    covered = canvas.setdefault("dimensions_covered", {})
     for dim in DIMENSION_ORDER:
         if not covered.get(dim, False):
             return dim
@@ -260,16 +145,18 @@ def generate_cluster(canvas):
         probe_context="",
     )
     messages = _build_messages(canvas, user_content)
-    raw = call_llm(messages, json_mode=True, temperature=0.7)
-    cluster = _parse_json_with_retry(raw, messages, json_mode=True)
+    cluster = _call_llm_with_retry(messages, temperature=0.7, context_label=dimension)
 
-    # Retry if cluster came back empty
-    if not cluster.get("questions"):
-        raw = call_llm(messages, json_mode=True, temperature=0.7)
-        cluster = _parse_json_with_retry(raw, messages, json_mode=True)
 
-    _validate_cluster(cluster)
-    return _finalize_cluster(cluster)
+
+    res = _finalize_cluster(cluster, dimension)
+    print(f"\n--- Dimension: {dimension} ---")
+    for i, q in enumerate(res["questions"], 1):
+        q_type = q.get("format")
+        opts = f" (Options: {', '.join(q['options'])})" if q.get("options") else ""
+        print(f"  Q: {q['question']}{opts} [Type: {q_type}]")
+    return res
+
 
 
 def generate_probe_cluster(canvas, dimension, probe_reason):
@@ -279,31 +166,32 @@ def generate_probe_cluster(canvas, dimension, probe_reason):
         dimension_exchanges=_build_dimension_exchanges(canvas, dimension),
     )
     messages = _build_messages(canvas, user_content)
-    raw = call_llm(messages, json_mode=True, temperature=0.7)
-    cluster = _parse_json_with_retry(raw, messages, json_mode=True)
+    cluster = _call_llm_with_retry(messages, temperature=0.7, context_label=f"{dimension} probe")
 
     if not cluster.get("questions"):
-        raw = call_llm(messages, json_mode=True, temperature=0.7)
-        cluster = _parse_json_with_retry(raw, messages, json_mode=True)
+        # Probe returned nothing — treat dimension as covered and move on
+        canvas.setdefault("dimensions_covered", {})[dimension] = True
+        return None
 
-    _validate_cluster(cluster)
     cluster["is_probe"] = True
-    return _finalize_cluster(cluster)
+    return _finalize_cluster(cluster, dimension)
 
 
 def evaluate_cluster(canvas, cluster):
-    qa_pairs = _build_qa_pairs(cluster)
     user_content = EVALUATE_CLUSTER_PROMPT.format(
         dimension=cluster["dimension"],
-        qa_pairs=_format_qa_pairs(qa_pairs),
+        qa_pairs=_format_qa_pairs(cluster),
         prior_signals=_build_prior_signals(canvas, cluster["dimension"]),
     )
     messages = _build_messages(canvas, user_content)
     raw = call_llm(messages, json_mode=True, temperature=0.3)
-    result = _parse_json_with_retry(raw, messages, json_mode=True)
+    result = json.loads(raw)
 
     if "covered" not in result or "extracted_signals" not in result:
         raise ValueError("Evaluation response is missing required fields.")
+
+    # Update dimensions_covered directly — do not delegate this to the UI layer
+    canvas.setdefault("dimensions_covered", {})[cluster["dimension"]] = result.get("covered", False)
 
     # Side effect: merge signals into canvas draft fields
     apply_extracted_signals(canvas, result.get("extracted_signals", {}))
@@ -336,10 +224,12 @@ def apply_extracted_signals(canvas, signals):
                 if existing is None:
                     canvas_group[field] = value
 
-    # risks[] — always append new entries
+    # risks[] — append new entries, deduplicating by assumption text
     risk_signals = signals.get("risks")
     if isinstance(risk_signals, list):
         canvas_risks = canvas.setdefault("risks", [])
+        existing_assumptions = {r["assumption"] for r in canvas_risks if r.get("assumption")}
         for risk in risk_signals:
-            if risk.get("assumption"):
+            if risk.get("assumption") and risk["assumption"] not in existing_assumptions:
                 canvas_risks.append(risk)
+                existing_assumptions.add(risk["assumption"])

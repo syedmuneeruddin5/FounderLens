@@ -5,6 +5,7 @@ requires-python = ">=3.14"
 dependencies = [
     "groq>=1.2.0",
     "openai>=2.32.0",
+    "openrouter>=0.10.7",
     "python-docx>=1.2.0",
     "python-dotenv>=1.2.2",
     "requests>=2.33.1",

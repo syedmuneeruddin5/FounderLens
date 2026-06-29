@@ -1,6 +1,6 @@
 import streamlit as st
 import json
-from llm_client import call_llm
+from llm_client import call_llm, RateLimitExceededError
 from prompts import INTAKE_PREFILL
 
 def analyze_idea(idea_text):
@@ -11,7 +11,11 @@ def analyze_idea(idea_text):
     ]
     
     # Call LLM for pre-fill
-    response = call_llm(messages, json_mode=True)
+    try:
+        response = call_llm(messages, json_mode=True)
+    except RateLimitExceededError as e:
+        st.error(str(e))
+        return
     
     if response:
         try:
