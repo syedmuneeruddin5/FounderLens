@@ -70,8 +70,7 @@ def _execute_with_fallback(call_func, kwargs, primary_model, fallback_model="ope
     try:
         client = _get_client("groq")
         if client:
-            print('Using Groq')
-            return call_func(client, primary_model, **kwargs)
+            return call_func(client, primary_model, **kwargs), "Groq"
     except Exception as e:
         print("\033[93m" + f"Primary LLM failed ({type(e).__name__}: {e}). Falling back to OpenRouter..." + "\033[0m")
         primary_error = e
@@ -79,9 +78,8 @@ def _execute_with_fallback(call_func, kwargs, primary_model, fallback_model="ope
     # Try fallback (OpenRouter)
     try:
         client = _get_client("openrouter")
-        print("Using OpenRouter")
         if client:
-            return call_func(client, fallback_model, **kwargs)
+            return call_func(client, fallback_model, **kwargs), "OpenRouter"
     except openai.RateLimitError as e:
         _handle_rate_limit(e)
     except Exception as e:
@@ -91,7 +89,7 @@ def _execute_with_fallback(call_func, kwargs, primary_model, fallback_model="ope
     if isinstance(primary_error, openai.RateLimitError):
         _handle_rate_limit(primary_error)
         
-    return None
+    return None, None
 
 def call_llm(messages, json_mode=False, model="openai/gpt-oss-120b", temperature=None, max_tokens=None):
     # TEMP: Remove temporary logging later
@@ -109,11 +107,11 @@ def call_llm(messages, json_mode=False, model="openai/gpt-oss-120b", temperature
     def _do_call(client, req_model, **kw):
         return client.chat.completions.create(model=req_model, **kw)
         
-    response = _execute_with_fallback(_do_call, kwargs, primary_model=model)
+    response, provider = _execute_with_fallback(_do_call, kwargs, primary_model=model)
     if response:
         content = response.choices[0].message.content
         # TEMP: Remove temporary logging later
-        logger.info("LLM Output (call_llm):\n%s", _format_json(content))
+        logger.info("LLM Output (call_llm) [%s]:\n%s", provider, _format_json(content))
         return content
     return None
 
@@ -134,7 +132,7 @@ def call_llm_stream(messages, json_mode=False, model="openai/gpt-oss-120b", temp
     def _do_call(client, req_model, **kw):
         return client.chat.completions.create(model=req_model, **kw)
         
-    response = _execute_with_fallback(_do_call, kwargs, primary_model=model)
+    response, provider = _execute_with_fallback(_do_call, kwargs, primary_model=model)
     if not response:
         return
     
@@ -147,6 +145,6 @@ def call_llm_stream(messages, json_mode=False, model="openai/gpt-oss-120b", temp
             
     full_output = "".join(accumulated_content)
     # TEMP: Remove temporary logging later
-    logger.info("LLM Output (call_llm_stream):\n%s", _format_json(full_output))
+    logger.info("LLM Output (call_llm_stream) [%s]:\n%s", provider, _format_json(full_output))
 
 # ENHANCE: Retry Mechanism, Rate Limiting

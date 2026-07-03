@@ -56,7 +56,7 @@ def render_synthesis():
     elif phase == "cards":
         _render_review()
     elif phase == "done":
-        st.session_state.canvas["stage"] = "complete"
+        st.session_state.canvas["stage"] = "artifacts"
         st.rerun()
 
 
@@ -77,7 +77,7 @@ def _render_review():
     </style>
     """)
 
-    st.header("Here's what we heard.")
+    st.header("Let's make sure we have your story straight.")
     st.markdown("Review each section below. If anything is off, hit **Edit** and tell us in plain English.")
 
     if "card_edit_mode" not in st.session_state:

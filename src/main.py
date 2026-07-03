@@ -13,13 +13,14 @@ STAGES = [
     "intake",
     "interview",
     "synthesis",
-    "review",
+    "artifacts",
+    "audio",
     "complete"
 ]
 
 if "canvas" not in st.session_state:
     st.session_state.canvas = {
-    "stage": "intake",  # enum: intake | interview | synthesis | review | complete
+    "stage": "intake",  # enum: intake | interview | synthesis | artifacts | audio | complete
 
     "idea": {
         "raw_input": None,       # str — founder's original free-text idea from Stage 1
@@ -143,6 +144,11 @@ elif st.session_state.canvas["stage"] == "interview":
     render_interview()
 elif st.session_state.canvas["stage"] == "synthesis":
     render_synthesis()
+elif st.session_state.canvas["stage"] == "artifacts":
+    st.write("Artifacts Stage")
+    st.write(st.session_state.canvas)
+elif st.session_state.canvas["stage"] == "audio":
+    st.write("Audio Stage")
 elif st.session_state.canvas["stage"] == "complete":
     st.write("Complete Stage")
 

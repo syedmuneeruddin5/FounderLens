@@ -90,13 +90,13 @@
     "semantic_hash": ""
   },
   "src/llm_client.py": {
-    "mtime": 1782730462.399069,
-    "ast_hash": "15ef95c1f5b001ab4b20e880fa713181",
+    "mtime": 1783016950.391216,
+    "ast_hash": "298d264bc416f93e13a8877f77d99787",
     "semantic_hash": ""
   },
   "src/main.py": {
-    "mtime": 1782711836.1987107,
-    "ast_hash": "592d3bbed45666866fde925c03b50be9",
+    "mtime": 1783104944.654148,
+    "ast_hash": "8f808fd677471d5ac4c7dd15b0113077",
     "semantic_hash": ""
   },
   "src/prompts.py": {
@@ -655,8 +655,8 @@
     "semantic_hash": ""
   },
   "docs/PRD.md": {
-    "mtime": 1782708833.2414181,
-    "ast_hash": "6a4783e8616161ac01075168a375756e",
+    "mtime": 1783105032.7791522,
+    "ast_hash": "f5e95eea9d09e13b59c72dc6b0c6db54",
     "semantic_hash": ""
   },
   "src/assets/logo.png": {
@@ -684,19 +684,9 @@
     "ast_hash": "a712115b4a6b4e6ccb7d4edaf3fa8449",
     "semantic_hash": ""
   },
-  "src/test_data/canvas.json": {
-    "mtime": 1782711850.9543355,
-    "ast_hash": "83912104e4a9891cbe695478a5dfe972",
-    "semantic_hash": ""
-  },
-  "src/test_synthesis_stage.py": {
-    "mtime": 1782712923.725339,
-    "ast_hash": "9ea7efa39d604f993474ed018492ab4b",
-    "semantic_hash": ""
-  },
   "src/ui/synthesis.py": {
-    "mtime": 1782725963.6116571,
-    "ast_hash": "1bd92f63befdc9566d9459fb1b39d11a",
+    "mtime": 1783104948.9504828,
+    "ast_hash": "fcaf5d644084725fb2a084c749bb43bd",
     "semantic_hash": ""
   },
   ".agent/skills/ponytail-audit/SKILL.md": {

@@ -1,16 +1,16 @@
-# Graph Report - FounderLens  (2026-06-29)
+# Graph Report - FounderLens  (2026-07-03)
 
 ## Corpus Check
-- 145 files · ~114,385 words
+- 143 files · ~112,641 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 2089 nodes · 2160 edges · 156 communities (147 shown, 9 thin omitted)
+- 2017 nodes · 2089 edges · 145 communities (136 shown, 9 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 18 edges (avg confidence: 0.77)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `847ae53d`
+- Built from commit: `731b50bf`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -151,18 +151,7 @@
 - [[_COMMUNITY_Community 133|Community 133]]
 - [[_COMMUNITY_Community 134|Community 134]]
 - [[_COMMUNITY_Community 135|Community 135]]
-- [[_COMMUNITY_Community 138|Community 138]]
-- [[_COMMUNITY_Community 139|Community 139]]
-- [[_COMMUNITY_Community 140|Community 140]]
-- [[_COMMUNITY_Community 141|Community 141]]
-- [[_COMMUNITY_Community 142|Community 142]]
-- [[_COMMUNITY_Community 143|Community 143]]
-- [[_COMMUNITY_Community 144|Community 144]]
-- [[_COMMUNITY_Community 145|Community 145]]
-- [[_COMMUNITY_Community 146|Community 146]]
 - [[_COMMUNITY_Community 147|Community 147]]
-- [[_COMMUNITY_Community 148|Community 148]]
-- [[_COMMUNITY_Community 149|Community 149]]
 - [[_COMMUNITY_Community 150|Community 150]]
 - [[_COMMUNITY_Community 151|Community 151]]
 - [[_COMMUNITY_Community 152|Community 152]]
@@ -197,7 +186,7 @@
 ## Import Cycles
 - 1-file cycle: `.agent/scripts/verify_all.py -> .agent/scripts/verify_all.py`
 
-## Communities (156 total, 9 thin omitted)
+## Communities (145 total, 9 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.06
@@ -244,8 +233,8 @@ Cohesion: 0.06
 Nodes (35): 10. Quick Reference, 1. Lottie Animations, 2. GSAP (GreenSock), 3. SVG Animations, 4. 3D CSS Transforms, 5. Particle Effects, 6. Scroll-Driven Animations, 7. Performance Principles (+27 more)
 
 ### Community 11 - "Community 11"
-Cohesion: 0.07
-Nodes (50): Exception, apply_extracted_signals(), _build_canvas_summary(), _build_conversation_history_summary(), _build_dimension_exchanges(), _build_messages(), _build_prior_signals(), _call_llm_with_retry() (+42 more)
+Cohesion: 0.08
+Nodes (49): Exception, apply_extracted_signals(), _build_canvas_summary(), _build_conversation_history_summary(), _build_dimension_exchanges(), _build_messages(), _build_prior_signals(), _call_llm_with_retry() (+41 more)
 
 ### Community 12 - "Community 12"
 Cohesion: 0.06
@@ -688,8 +677,8 @@ Cohesion: 0.50
 Nodes (4): 9. LLM Interface Specification, Call Types and Settings, Environment Configuration, Interface
 
 ### Community 122 - "Community 122"
-Cohesion: 0.25
-Nodes (7): audio_generated, fellow_founder, skeptical_vc, target_customer, conversation_history, risks, stage
+Cohesion: 0.67
+Nodes (3): 4. Cognitive Load Management, Reduction Strategies, Three Types of Cognitive Load
 
 ### Community 123 - "Community 123"
 Cohesion: 0.50
@@ -710,50 +699,6 @@ Nodes (3): Project Templates, 🎯 Selective Reading Rule, Usage
 ### Community 127 - "Community 127"
 Cohesion: 0.67
 Nodes (3): 5. Persuasive Design (Ethical), Ethical Persuasion Techniques, Nudge Patterns
-
-### Community 138 - "Community 138"
-Cohesion: 0.25
-Nodes (8): business_model, channels, cost_structure, key_metrics, price_bucket, price_hypothesis, revenue_type, who_pays
-
-### Community 139 - "Community 139"
-Cohesion: 0.25
-Nodes (8): dimensions_covered, business_model, competitive_reality, founder_market_fit_risk, market_timing, problem_discovery, solution_pressure, target_audience
-
-### Community 140 - "Community 140"
-Cohesion: 0.33
-Nodes (6): audience, current_alternatives, early_adopter_profile, pain_description, primary_segment, willingness_to_pay
-
-### Community 141 - "Community 141"
-Cohesion: 0.33
-Nodes (6): competition, advantage_type, alternatives, alternatives_shortfall, differentiation, unfair_advantage
-
-### Community 142 - "Community 142"
-Cohesion: 0.33
-Nodes (6): idea, one_liner, problem, raw_input, solution, why_now
-
-### Community 143 - "Community 143"
-Cohesion: 0.33
-Nodes (6): market, market_signal_strength, sam_estimate, size_bucket, tam_estimate, timing_signal
-
-### Community 144 - "Community 144"
-Cohesion: 0.40
-Nodes (5): founder, background_relevance, known_vs_guessed, validation_done, validation_plan
-
-### Community 145 - "Community 145"
-Cohesion: 0.40
-Nodes (5): solution, description, key_differentiator, mvp_scope, ten_x_claim
-
-### Community 146 - "Community 146"
-Cohesion: 0.50
-Nodes (4): artifacts_generated, lean_canvas, one_pager, risk_register
-
-### Community 148 - "Community 148"
-Cohesion: 0.67
-Nodes (3): 4. Cognitive Load Management, Reduction Strategies, Three Types of Cognitive Load
-
-### Community 149 - "Community 149"
-Cohesion: 0.25
-Nodes (8): synthesis, audience, business_model, competition, market, problem, risks, solution
 
 ### Community 150 - "Community 150"
 Cohesion: 0.22
@@ -780,7 +725,7 @@ Cohesion: 0.50
 Nodes (3): Boundaries, Output, Scan
 
 ## Knowledge Gaps
-- **1339 isolated node(s):** `bool`, `command`, `args`, `command`, `args` (+1334 more)
+- **1280 isolated node(s):** `bool`, `command`, `args`, `command`, `args` (+1275 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -788,11 +733,9 @@ Nodes (3): Boundaries, Output, Scan
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `datetime` connect `Community 1` to `Community 0`, `Community 50`?**
-  _High betweenness centrality (0.002) - this node is a cross-community bridge._
-- **Why does `FounderLens — Product Requirements Document` connect `Community 60` to `Community 103`, `Community 72`, `Community 73`, `Community 114`, `Community 120`, `Community 121`, `Community 94`?**
-  _High betweenness centrality (0.001) - this node is a cross-community bridge._
+  _High betweenness centrality (0.003) - this node is a cross-community bridge._
 - **What connects `BM25 ranking algorithm for text search`, `Lowercase, split, remove punctuation, filter short words`, `Build BM25 index from documents` to the rest of the system?**
-  _1390 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _1331 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
   _Cohesion score 0.05974025974025974 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**
@@ -801,3 +744,5 @@ _Questions this graph is uniquely positioned to answer:_
   _Cohesion score 0.04081632653061224 - nodes in this community are weakly interconnected._
 - **Should `Community 3` be split into smaller, more focused modules?**
   _Cohesion score 0.045454545454545456 - nodes in this community are weakly interconnected._
+- **Should `Community 4` be split into smaller, more focused modules?**
+  _Cohesion score 0.046511627906976744 - nodes in this community are weakly interconnected._

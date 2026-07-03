@@ -140,7 +140,7 @@ As each cluster is evaluated, `extracted_signals` returned by the evaluation cal
 
 ```python
 canvas = {
-    "stage": "intake",  # enum: intake | interview | synthesis | review | complete
+    "stage": "intake",  # enum: intake | interview | synthesis | artifacts | audio | complete
 
     "idea": {
         "raw_input": None,       # str — founder's original free-text idea from Stage 1
@@ -843,27 +843,23 @@ Per cluster evaluation:
         False → generate_cluster() (next dimension) → st.rerun()
 
 
-SYNTHESIS — INTERNAL (no UI)
+SYNTHESIS & REVIEW (stage = "synthesis")
 ────────────────────────────────────────────────
-Single LLM call:
-  Input:  full conversation_history + FounderCanvas schema
-  Output: all field groups authoritatively populated
-          (overwrites Stage 2 draft values)
-→ Canvas updated in session_state
-→ stage = "review"
-→ st.rerun()
+1. Single LLM call (phase = "loading"):
+   Input:  full conversation_history + FounderCanvas schema
+   Output: all field groups authoritatively populated
+           (overwrites Stage 2 draft values)
+   → Canvas updated in session_state
+   → synthesis_phase = "cards"
+   → st.rerun()
 
+2. UI renders 7 cards from canvas field groups (phase = "cards"):
+   For each founder edit:
+   → LLM call: interpret correction → updated fields for that card
+   → Relevant canvas fields updated in session_state
+   → Card re-renders
 
-STAGE 3 — REVIEW
-────────────────────────────────────────────────
-UI renders 7 cards from canvas field groups
-
-For each founder edit:
-→ LLM call: interpret correction → updated fields for that card
-→ Relevant canvas fields updated in session_state
-→ Card re-renders
-
-Founder confirms → stage = "complete" → st.rerun()
+Founder confirms (phase = "done") → stage = "artifacts" → st.rerun()
 
 
 STAGE 4 — ARTIFACT GENERATION
@@ -940,7 +936,7 @@ founderlens/
 ├── ui/
 │   ├── intake.py             # render_intake()
 │   ├── interview.py          # render_interview()
-│   ├── review.py             # render_review()
+│   ├── synthesis.py          # render_synthesis() (Synthesis & Review)
 │   ├── artifacts.py          # render_artifacts()
 │   └── audio.py              # render_audio() — stretch
 │
@@ -954,10 +950,16 @@ founderlens/
 import streamlit as st
 from ui.intake import render_intake
 from ui.interview import render_interview
-from ui.review import render_review
-from ui.artifacts import render_artifacts
-from ui.audio import render_audio
-from synthesis_engine import extract_canvas
+from ui.synthesis import render_synthesis
+
+STAGES = [
+    "intake",
+    "interview",
+    "synthesis",
+    "artifacts",
+    "audio",
+    "complete"
+]
 
 def initialize_canvas():
     return {
@@ -982,14 +984,13 @@ if stage == "intake":
 elif stage == "interview":
     render_interview()
 elif stage == "synthesis":
-    st.session_state.canvas = extract_canvas(st.session_state.canvas)
-    st.session_state.canvas["stage"] = "review"
-    st.rerun()
-elif stage == "review":
-    render_review()
+    render_synthesis()
+elif stage == "artifacts":
+    st.write("Artifacts Stage")
+elif stage == "audio":
+    st.write("Audio Stage")
 elif stage == "complete":
-    render_artifacts()
-    render_audio()  # conditionally shown if stretch is implemented
+    st.write("Complete Stage")
 ```
 
 ---

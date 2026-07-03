@@ -2065,645 +2065,6 @@
       "norm_label": "str"
     },
     {
-      "label": "canvas.json",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L1",
-      "id": "test_data_canvas",
-      "community": 122,
-      "norm_label": "canvas.json"
-    },
-    {
-      "label": "stage",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L2",
-      "id": "test_data_canvas_stage",
-      "community": 122,
-      "norm_label": "stage"
-    },
-    {
-      "label": "idea",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L3",
-      "id": "test_data_canvas_idea",
-      "community": 142,
-      "norm_label": "idea"
-    },
-    {
-      "label": "raw_input",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L4",
-      "id": "test_data_canvas_idea_raw_input",
-      "community": 142,
-      "norm_label": "raw_input"
-    },
-    {
-      "label": "one_liner",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L5",
-      "id": "test_data_canvas_idea_one_liner",
-      "community": 142,
-      "norm_label": "one_liner"
-    },
-    {
-      "label": "problem",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L6",
-      "id": "test_data_canvas_idea_problem",
-      "community": 142,
-      "norm_label": "problem"
-    },
-    {
-      "label": "solution",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L7",
-      "id": "test_data_canvas_idea_solution",
-      "community": 142,
-      "norm_label": "solution"
-    },
-    {
-      "label": "why_now",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L8",
-      "id": "test_data_canvas_idea_why_now",
-      "community": 142,
-      "norm_label": "why_now"
-    },
-    {
-      "label": "audience",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L10",
-      "id": "test_data_canvas_audience",
-      "community": 140,
-      "norm_label": "audience"
-    },
-    {
-      "label": "primary_segment",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L11",
-      "id": "test_data_canvas_audience_primary_segment",
-      "community": 140,
-      "norm_label": "primary_segment"
-    },
-    {
-      "label": "early_adopter_profile",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L12",
-      "id": "test_data_canvas_audience_early_adopter_profile",
-      "community": 140,
-      "norm_label": "early_adopter_profile"
-    },
-    {
-      "label": "pain_description",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L13",
-      "id": "test_data_canvas_audience_pain_description",
-      "community": 140,
-      "norm_label": "pain_description"
-    },
-    {
-      "label": "current_alternatives",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L14",
-      "id": "test_data_canvas_audience_current_alternatives",
-      "community": 140,
-      "norm_label": "current_alternatives"
-    },
-    {
-      "label": "willingness_to_pay",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L15",
-      "id": "test_data_canvas_audience_willingness_to_pay",
-      "community": 140,
-      "norm_label": "willingness_to_pay"
-    },
-    {
-      "label": "market",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L17",
-      "id": "test_data_canvas_market",
-      "community": 143,
-      "norm_label": "market"
-    },
-    {
-      "label": "tam_estimate",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L18",
-      "id": "test_data_canvas_market_tam_estimate",
-      "community": 143,
-      "norm_label": "tam_estimate"
-    },
-    {
-      "label": "sam_estimate",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L19",
-      "id": "test_data_canvas_market_sam_estimate",
-      "community": 143,
-      "norm_label": "sam_estimate"
-    },
-    {
-      "label": "size_bucket",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L20",
-      "id": "test_data_canvas_market_size_bucket",
-      "community": 143,
-      "norm_label": "size_bucket"
-    },
-    {
-      "label": "timing_signal",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L21",
-      "id": "test_data_canvas_market_timing_signal",
-      "community": 143,
-      "norm_label": "timing_signal"
-    },
-    {
-      "label": "market_signal_strength",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L22",
-      "id": "test_data_canvas_market_market_signal_strength",
-      "community": 143,
-      "norm_label": "market_signal_strength"
-    },
-    {
-      "label": "solution",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L24",
-      "id": "test_data_canvas_solution",
-      "community": 145,
-      "norm_label": "solution"
-    },
-    {
-      "label": "description",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L25",
-      "id": "test_data_canvas_solution_description",
-      "community": 145,
-      "norm_label": "description"
-    },
-    {
-      "label": "key_differentiator",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L26",
-      "id": "test_data_canvas_solution_key_differentiator",
-      "community": 145,
-      "norm_label": "key_differentiator"
-    },
-    {
-      "label": "ten_x_claim",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L27",
-      "id": "test_data_canvas_solution_ten_x_claim",
-      "community": 145,
-      "norm_label": "ten_x_claim"
-    },
-    {
-      "label": "mvp_scope",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L28",
-      "id": "test_data_canvas_solution_mvp_scope",
-      "community": 145,
-      "norm_label": "mvp_scope"
-    },
-    {
-      "label": "competition",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L30",
-      "id": "test_data_canvas_competition",
-      "community": 141,
-      "norm_label": "competition"
-    },
-    {
-      "label": "alternatives",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L31",
-      "id": "test_data_canvas_competition_alternatives",
-      "community": 141,
-      "norm_label": "alternatives"
-    },
-    {
-      "label": "alternatives_shortfall",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L37",
-      "id": "test_data_canvas_competition_alternatives_shortfall",
-      "community": 141,
-      "norm_label": "alternatives_shortfall"
-    },
-    {
-      "label": "differentiation",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L38",
-      "id": "test_data_canvas_competition_differentiation",
-      "community": 141,
-      "norm_label": "differentiation"
-    },
-    {
-      "label": "unfair_advantage",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L39",
-      "id": "test_data_canvas_competition_unfair_advantage",
-      "community": 141,
-      "norm_label": "unfair_advantage"
-    },
-    {
-      "label": "advantage_type",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L40",
-      "id": "test_data_canvas_competition_advantage_type",
-      "community": 141,
-      "norm_label": "advantage_type"
-    },
-    {
-      "label": "business_model",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L42",
-      "id": "test_data_canvas_business_model",
-      "community": 138,
-      "norm_label": "business_model"
-    },
-    {
-      "label": "revenue_type",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L43",
-      "id": "test_data_canvas_business_model_revenue_type",
-      "community": 138,
-      "norm_label": "revenue_type"
-    },
-    {
-      "label": "who_pays",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L44",
-      "id": "test_data_canvas_business_model_who_pays",
-      "community": 138,
-      "norm_label": "who_pays"
-    },
-    {
-      "label": "price_hypothesis",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L45",
-      "id": "test_data_canvas_business_model_price_hypothesis",
-      "community": 138,
-      "norm_label": "price_hypothesis"
-    },
-    {
-      "label": "price_bucket",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L46",
-      "id": "test_data_canvas_business_model_price_bucket",
-      "community": 138,
-      "norm_label": "price_bucket"
-    },
-    {
-      "label": "cost_structure",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L47",
-      "id": "test_data_canvas_business_model_cost_structure",
-      "community": 138,
-      "norm_label": "cost_structure"
-    },
-    {
-      "label": "channels",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L48",
-      "id": "test_data_canvas_business_model_channels",
-      "community": 138,
-      "norm_label": "channels"
-    },
-    {
-      "label": "key_metrics",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L49",
-      "id": "test_data_canvas_business_model_key_metrics",
-      "community": 138,
-      "norm_label": "key_metrics"
-    },
-    {
-      "label": "founder",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L51",
-      "id": "test_data_canvas_founder",
-      "community": 144,
-      "norm_label": "founder"
-    },
-    {
-      "label": "background_relevance",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L52",
-      "id": "test_data_canvas_founder_background_relevance",
-      "community": 144,
-      "norm_label": "background_relevance"
-    },
-    {
-      "label": "known_vs_guessed",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L53",
-      "id": "test_data_canvas_founder_known_vs_guessed",
-      "community": 144,
-      "norm_label": "known_vs_guessed"
-    },
-    {
-      "label": "validation_done",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L54",
-      "id": "test_data_canvas_founder_validation_done",
-      "community": 144,
-      "norm_label": "validation_done"
-    },
-    {
-      "label": "validation_plan",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L55",
-      "id": "test_data_canvas_founder_validation_plan",
-      "community": 144,
-      "norm_label": "validation_plan"
-    },
-    {
-      "label": "risks",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L57",
-      "id": "test_data_canvas_risks",
-      "community": 122,
-      "norm_label": "risks"
-    },
-    {
-      "label": "synthesis",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L65",
-      "id": "test_data_canvas_synthesis",
-      "community": 149,
-      "norm_label": "synthesis"
-    },
-    {
-      "label": "problem",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L66",
-      "id": "test_data_canvas_synthesis_problem",
-      "community": 149,
-      "norm_label": "problem"
-    },
-    {
-      "label": "audience",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L67",
-      "id": "test_data_canvas_synthesis_audience",
-      "community": 149,
-      "norm_label": "audience"
-    },
-    {
-      "label": "market",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L68",
-      "id": "test_data_canvas_synthesis_market",
-      "community": 149,
-      "norm_label": "market"
-    },
-    {
-      "label": "solution",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L69",
-      "id": "test_data_canvas_synthesis_solution",
-      "community": 149,
-      "norm_label": "solution"
-    },
-    {
-      "label": "competition",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L70",
-      "id": "test_data_canvas_synthesis_competition",
-      "community": 149,
-      "norm_label": "competition"
-    },
-    {
-      "label": "business_model",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L71",
-      "id": "test_data_canvas_synthesis_business_model",
-      "community": 149,
-      "norm_label": "business_model"
-    },
-    {
-      "label": "risks",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L72",
-      "id": "test_data_canvas_synthesis_risks",
-      "community": 149,
-      "norm_label": "risks"
-    },
-    {
-      "label": "conversation_history",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L74",
-      "id": "test_data_canvas_conversation_history",
-      "community": 122,
-      "norm_label": "conversation_history"
-    },
-    {
-      "label": "dimensions_covered",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L216",
-      "id": "test_data_canvas_dimensions_covered",
-      "community": 139,
-      "norm_label": "dimensions_covered"
-    },
-    {
-      "label": "problem_discovery",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L217",
-      "id": "test_data_canvas_dimensions_covered_problem_discovery",
-      "community": 139,
-      "norm_label": "problem_discovery"
-    },
-    {
-      "label": "target_audience",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L218",
-      "id": "test_data_canvas_dimensions_covered_target_audience",
-      "community": 139,
-      "norm_label": "target_audience"
-    },
-    {
-      "label": "market_timing",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L219",
-      "id": "test_data_canvas_dimensions_covered_market_timing",
-      "community": 139,
-      "norm_label": "market_timing"
-    },
-    {
-      "label": "solution_pressure",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L220",
-      "id": "test_data_canvas_dimensions_covered_solution_pressure",
-      "community": 139,
-      "norm_label": "solution_pressure"
-    },
-    {
-      "label": "competitive_reality",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L221",
-      "id": "test_data_canvas_dimensions_covered_competitive_reality",
-      "community": 139,
-      "norm_label": "competitive_reality"
-    },
-    {
-      "label": "business_model",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L222",
-      "id": "test_data_canvas_dimensions_covered_business_model",
-      "community": 139,
-      "norm_label": "business_model"
-    },
-    {
-      "label": "founder_market_fit_risk",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L223",
-      "id": "test_data_canvas_dimensions_covered_founder_market_fit_risk",
-      "community": 139,
-      "norm_label": "founder_market_fit_risk"
-    },
-    {
-      "label": "artifacts_generated",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L225",
-      "id": "test_data_canvas_artifacts_generated",
-      "community": 146,
-      "norm_label": "artifacts_generated"
-    },
-    {
-      "label": "lean_canvas",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L226",
-      "id": "test_data_canvas_artifacts_generated_lean_canvas",
-      "community": 146,
-      "norm_label": "lean_canvas"
-    },
-    {
-      "label": "risk_register",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L227",
-      "id": "test_data_canvas_artifacts_generated_risk_register",
-      "community": 146,
-      "norm_label": "risk_register"
-    },
-    {
-      "label": "one_pager",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L228",
-      "id": "test_data_canvas_artifacts_generated_one_pager",
-      "community": 146,
-      "norm_label": "one_pager"
-    },
-    {
-      "label": "audio_generated",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L230",
-      "id": "test_data_canvas_audio_generated",
-      "community": 122,
-      "norm_label": "audio_generated"
-    },
-    {
-      "label": "skeptical_vc",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L231",
-      "id": "test_data_canvas_audio_generated_skeptical_vc",
-      "community": 122,
-      "norm_label": "skeptical_vc"
-    },
-    {
-      "label": "target_customer",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L232",
-      "id": "test_data_canvas_audio_generated_target_customer",
-      "community": 122,
-      "norm_label": "target_customer"
-    },
-    {
-      "label": "fellow_founder",
-      "file_type": "code",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L233",
-      "id": "test_data_canvas_audio_generated_fellow_founder",
-      "community": 122,
-      "norm_label": "fellow_founder"
-    },
-    {
-      "label": "test_synthesis_stage.py",
-      "file_type": "code",
-      "source_file": "src/test_synthesis_stage.py",
-      "source_location": "L1",
-      "id": "src_test_synthesis_stage",
-      "community": 11,
-      "norm_label": "test_synthesis_stage.py"
-    },
-    {
       "label": "intake.py",
       "file_type": "code",
       "source_file": "src/ui/intake.py",
@@ -11457,7 +10818,7 @@
       "source_file": ".agent/skills/frontend-design/ux-psychology.md",
       "source_location": "L838",
       "id": "frontend_design_ux_psychology_4_cognitive_load_management",
-      "community": 148,
+      "community": 122,
       "norm_label": "4. cognitive load management"
     },
     {
@@ -11466,7 +10827,7 @@
       "source_file": ".agent/skills/frontend-design/ux-psychology.md",
       "source_location": "L840",
       "id": "frontend_design_ux_psychology_three_types_of_cognitive_load",
-      "community": 148,
+      "community": 122,
       "norm_label": "three types of cognitive load"
     },
     {
@@ -11475,7 +10836,7 @@
       "source_file": ".agent/skills/frontend-design/ux-psychology.md",
       "source_location": "L848",
       "id": "frontend_design_ux_psychology_reduction_strategies",
-      "community": 148,
+      "community": 122,
       "norm_label": "reduction strategies"
     },
     {
@@ -18538,7 +17899,7 @@
       "label": "8. Codebase Structure",
       "file_type": "document",
       "source_file": "docs/PRD.md",
-      "source_location": "L895",
+      "source_location": "L891",
       "id": "docs_prd_8_codebase_structure",
       "community": 60,
       "norm_label": "8. codebase structure"
@@ -18547,7 +17908,7 @@
       "label": "9. LLM Interface Specification",
       "file_type": "document",
       "source_file": "docs/PRD.md",
-      "source_location": "L997",
+      "source_location": "L998",
       "id": "docs_prd_9_llm_interface_specification",
       "community": 121,
       "norm_label": "9. llm interface specification"
@@ -18556,7 +17917,7 @@
       "label": "Interface",
       "file_type": "document",
       "source_file": "docs/PRD.md",
-      "source_location": "L1001",
+      "source_location": "L1002",
       "id": "docs_prd_interface",
       "community": 121,
       "norm_label": "interface"
@@ -18565,7 +17926,7 @@
       "label": "Call Types and Settings",
       "file_type": "document",
       "source_file": "docs/PRD.md",
-      "source_location": "L1018",
+      "source_location": "L1019",
       "id": "docs_prd_call_types_and_settings",
       "community": 121,
       "norm_label": "call types and settings"
@@ -18574,7 +17935,7 @@
       "label": "Environment Configuration",
       "file_type": "document",
       "source_file": "docs/PRD.md",
-      "source_location": "L1031",
+      "source_location": "L1032",
       "id": "docs_prd_environment_configuration",
       "community": 121,
       "norm_label": "environment configuration"
@@ -18583,7 +17944,7 @@
       "label": "10. Prompt Engineering Specification",
       "file_type": "document",
       "source_file": "docs/PRD.md",
-      "source_location": "L1042",
+      "source_location": "L1043",
       "id": "docs_prd_10_prompt_engineering_specification",
       "community": 72,
       "norm_label": "10. prompt engineering specification"
@@ -18592,7 +17953,7 @@
       "label": "INTERVIEW_SYSTEM \u2014 Stage 2 Mentor Persona",
       "file_type": "document",
       "source_file": "docs/PRD.md",
-      "source_location": "L1048",
+      "source_location": "L1049",
       "id": "docs_prd_interview_system_stage_2_mentor_persona",
       "community": 72,
       "norm_label": "interview_system \u2014 stage 2 mentor persona"
@@ -18601,7 +17962,7 @@
       "label": "GENERATE_CLUSTER_PROMPT \u2014 Cluster Generation",
       "file_type": "document",
       "source_file": "docs/PRD.md",
-      "source_location": "L1060",
+      "source_location": "L1061",
       "id": "docs_prd_generate_cluster_prompt_cluster_generation",
       "community": 72,
       "norm_label": "generate_cluster_prompt \u2014 cluster generation"
@@ -18610,7 +17971,7 @@
       "label": "GENERATE_PROBE_CLUSTER_PROMPT \u2014 Probe Generation",
       "file_type": "document",
       "source_file": "docs/PRD.md",
-      "source_location": "L1069",
+      "source_location": "L1070",
       "id": "docs_prd_generate_probe_cluster_prompt_probe_generation",
       "community": 72,
       "norm_label": "generate_probe_cluster_prompt \u2014 probe generation"
@@ -18619,7 +17980,7 @@
       "label": "EVALUATE_CLUSTER_PROMPT \u2014 Cluster Evaluation",
       "file_type": "document",
       "source_file": "docs/PRD.md",
-      "source_location": "L1078",
+      "source_location": "L1079",
       "id": "docs_prd_evaluate_cluster_prompt_cluster_evaluation",
       "community": 72,
       "norm_label": "evaluate_cluster_prompt \u2014 cluster evaluation"
@@ -18628,7 +17989,7 @@
       "label": "SYNTHESIS \u2014 Canvas Extraction",
       "file_type": "document",
       "source_file": "docs/PRD.md",
-      "source_location": "L1089",
+      "source_location": "L1090",
       "id": "docs_prd_synthesis_canvas_extraction",
       "community": 72,
       "norm_label": "synthesis \u2014 canvas extraction"
@@ -18637,7 +17998,7 @@
       "label": "CARD_CORRECTION \u2014 Stage 3 Field Update",
       "file_type": "document",
       "source_file": "docs/PRD.md",
-      "source_location": "L1102",
+      "source_location": "L1103",
       "id": "docs_prd_card_correction_stage_3_field_update",
       "community": 72,
       "norm_label": "card_correction \u2014 stage 3 field update"
@@ -18646,7 +18007,7 @@
       "label": "ONE_PAGER_SECTION \u2014 Prose Generation",
       "file_type": "document",
       "source_file": "docs/PRD.md",
-      "source_location": "L1111",
+      "source_location": "L1112",
       "id": "docs_prd_one_pager_section_prose_generation",
       "community": 72,
       "norm_label": "one_pager_section \u2014 prose generation"
@@ -18655,7 +18016,7 @@
       "label": "PERSONA_* \u2014 Audio Monologue Scripts",
       "file_type": "document",
       "source_file": "docs/PRD.md",
-      "source_location": "L1122",
+      "source_location": "L1123",
       "id": "docs_prd_persona_audio_monologue_scripts",
       "community": 72,
       "norm_label": "persona_* \u2014 audio monologue scripts"
@@ -18664,7 +18025,7 @@
       "label": "11. Development Phases",
       "file_type": "document",
       "source_file": "docs/PRD.md",
-      "source_location": "L1133",
+      "source_location": "L1134",
       "id": "docs_prd_11_development_phases",
       "community": 94,
       "norm_label": "11. development phases"
@@ -18673,7 +18034,7 @@
       "label": "Phase 1 \u2014 Foundation",
       "file_type": "document",
       "source_file": "docs/PRD.md",
-      "source_location": "L1135",
+      "source_location": "L1136",
       "id": "docs_prd_phase_1_foundation",
       "community": 94,
       "norm_label": "phase 1 \u2014 foundation"
@@ -18682,7 +18043,7 @@
       "label": "Phase 2 \u2014 Conversation Engine",
       "file_type": "document",
       "source_file": "docs/PRD.md",
-      "source_location": "L1146",
+      "source_location": "L1147",
       "id": "docs_prd_phase_2_conversation_engine",
       "community": 94,
       "norm_label": "phase 2 \u2014 conversation engine"
@@ -18691,7 +18052,7 @@
       "label": "Phase 3 \u2014 Synthesis & Review",
       "file_type": "document",
       "source_file": "docs/PRD.md",
-      "source_location": "L1158",
+      "source_location": "L1159",
       "id": "docs_prd_phase_3_synthesis_review",
       "community": 94,
       "norm_label": "phase 3 \u2014 synthesis & review"
@@ -18700,7 +18061,7 @@
       "label": "Phase 4 \u2014 Artifact Generation",
       "file_type": "document",
       "source_file": "docs/PRD.md",
-      "source_location": "L1169",
+      "source_location": "L1170",
       "id": "docs_prd_phase_4_artifact_generation",
       "community": 94,
       "norm_label": "phase 4 \u2014 artifact generation"
@@ -18709,7 +18070,7 @@
       "label": "Phase 5 \u2014 Integration, Polish & Deployment",
       "file_type": "document",
       "source_file": "docs/PRD.md",
-      "source_location": "L1180",
+      "source_location": "L1181",
       "id": "docs_prd_phase_5_integration_polish_deployment",
       "community": 94,
       "norm_label": "phase 5 \u2014 integration, polish & deployment"
@@ -18718,7 +18079,7 @@
       "label": "Phase 6 \u2014 Audio Perspectives (Stretch)",
       "file_type": "document",
       "source_file": "docs/PRD.md",
-      "source_location": "L1192",
+      "source_location": "L1193",
       "id": "docs_prd_phase_6_audio_perspectives_stretch",
       "community": 94,
       "norm_label": "phase 6 \u2014 audio perspectives (stretch)"
@@ -18727,7 +18088,7 @@
       "label": "12. Open Decisions & Constraints",
       "file_type": "document",
       "source_file": "docs/PRD.md",
-      "source_location": "L1203",
+      "source_location": "L1204",
       "id": "docs_prd_12_open_decisions_constraints",
       "community": 60,
       "norm_label": "12. open decisions & constraints"
@@ -18736,7 +18097,7 @@
       "label": "Open Decisions",
       "file_type": "document",
       "source_file": "docs/PRD.md",
-      "source_location": "L1205",
+      "source_location": "L1206",
       "id": "docs_prd_open_decisions",
       "community": 60,
       "norm_label": "open decisions"
@@ -18745,7 +18106,7 @@
       "label": "Known Constraints",
       "file_type": "document",
       "source_file": "docs/PRD.md",
-      "source_location": "L1212",
+      "source_location": "L1213",
       "id": "docs_prd_known_constraints",
       "community": 60,
       "norm_label": "known constraints"
@@ -18794,15 +18155,6 @@
       "community": 11,
       "norm_label": "str",
       "id": "src_ui_interview_py_str"
-    },
-    {
-      "label": "str",
-      "file_type": "code",
-      "source_file": "src/synthesis_engine.py",
-      "source_location": "L89",
-      "community": 11,
-      "norm_label": "str",
-      "id": "str"
     }
   ],
   "links": [
@@ -23033,17 +22385,6 @@
       "target": "src_synthesis_engine_py_str"
     },
     {
-      "relation": "references",
-      "context": "parameter_type",
-      "confidence": "EXTRACTED",
-      "source_file": "src/synthesis_engine.py",
-      "source_location": "L89",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_synthesis_engine_apply_card_correction",
-      "target": "str"
-    },
-    {
       "relation": "calls",
       "context": "call",
       "confidence": "INFERRED",
@@ -23053,707 +22394,6 @@
       "weight": 1.0,
       "source": "ui_synthesis_render_review",
       "target": "src_synthesis_engine_apply_card_correction"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L216",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas",
-      "target": "test_data_canvas_artifacts_generated"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L10",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas",
-      "target": "test_data_canvas_audience"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L221",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas",
-      "target": "test_data_canvas_audio_generated"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L42",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas",
-      "target": "test_data_canvas_business_model"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L30",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas",
-      "target": "test_data_canvas_competition"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L65",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas",
-      "target": "test_data_canvas_conversation_history"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L207",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas",
-      "target": "test_data_canvas_dimensions_covered"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L51",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas",
-      "target": "test_data_canvas_founder"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L3",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas",
-      "target": "test_data_canvas_idea"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L17",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas",
-      "target": "test_data_canvas_market"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L57",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas",
-      "target": "test_data_canvas_risks"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L24",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas",
-      "target": "test_data_canvas_solution"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L2",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas",
-      "target": "test_data_canvas_stage"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L65",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas",
-      "target": "test_data_canvas_synthesis"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L5",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_idea",
-      "target": "test_data_canvas_idea_one_liner"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L6",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_idea",
-      "target": "test_data_canvas_idea_problem"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L4",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_idea",
-      "target": "test_data_canvas_idea_raw_input"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L7",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_idea",
-      "target": "test_data_canvas_idea_solution"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L8",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_idea",
-      "target": "test_data_canvas_idea_why_now"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L14",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_audience",
-      "target": "test_data_canvas_audience_current_alternatives"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L12",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_audience",
-      "target": "test_data_canvas_audience_early_adopter_profile"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L13",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_audience",
-      "target": "test_data_canvas_audience_pain_description"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L11",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_audience",
-      "target": "test_data_canvas_audience_primary_segment"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L15",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_audience",
-      "target": "test_data_canvas_audience_willingness_to_pay"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L22",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_market",
-      "target": "test_data_canvas_market_market_signal_strength"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L19",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_market",
-      "target": "test_data_canvas_market_sam_estimate"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L20",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_market",
-      "target": "test_data_canvas_market_size_bucket"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L18",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_market",
-      "target": "test_data_canvas_market_tam_estimate"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L21",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_market",
-      "target": "test_data_canvas_market_timing_signal"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L25",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_solution",
-      "target": "test_data_canvas_solution_description"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L26",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_solution",
-      "target": "test_data_canvas_solution_key_differentiator"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L28",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_solution",
-      "target": "test_data_canvas_solution_mvp_scope"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L27",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_solution",
-      "target": "test_data_canvas_solution_ten_x_claim"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L40",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_competition",
-      "target": "test_data_canvas_competition_advantage_type"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L31",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_competition",
-      "target": "test_data_canvas_competition_alternatives"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L37",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_competition",
-      "target": "test_data_canvas_competition_alternatives_shortfall"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L38",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_competition",
-      "target": "test_data_canvas_competition_differentiation"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L39",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_competition",
-      "target": "test_data_canvas_competition_unfair_advantage"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L48",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_business_model",
-      "target": "test_data_canvas_business_model_channels"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L47",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_business_model",
-      "target": "test_data_canvas_business_model_cost_structure"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L49",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_business_model",
-      "target": "test_data_canvas_business_model_key_metrics"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L46",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_business_model",
-      "target": "test_data_canvas_business_model_price_bucket"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L45",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_business_model",
-      "target": "test_data_canvas_business_model_price_hypothesis"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L43",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_business_model",
-      "target": "test_data_canvas_business_model_revenue_type"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L44",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_business_model",
-      "target": "test_data_canvas_business_model_who_pays"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L52",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_founder",
-      "target": "test_data_canvas_founder_background_relevance"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L53",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_founder",
-      "target": "test_data_canvas_founder_known_vs_guessed"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L54",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_founder",
-      "target": "test_data_canvas_founder_validation_done"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L55",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_founder",
-      "target": "test_data_canvas_founder_validation_plan"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L67",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_synthesis",
-      "target": "test_data_canvas_synthesis_audience"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L71",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_synthesis",
-      "target": "test_data_canvas_synthesis_business_model"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L70",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_synthesis",
-      "target": "test_data_canvas_synthesis_competition"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L68",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_synthesis",
-      "target": "test_data_canvas_synthesis_market"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L66",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_synthesis",
-      "target": "test_data_canvas_synthesis_problem"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L72",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_synthesis",
-      "target": "test_data_canvas_synthesis_risks"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/test_data/canvas.json",
-      "source_location": "L69",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_synthesis",
-      "target": "test_data_canvas_synthesis_solution"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L213",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_dimensions_covered",
-      "target": "test_data_canvas_dimensions_covered_business_model"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L212",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_dimensions_covered",
-      "target": "test_data_canvas_dimensions_covered_competitive_reality"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L214",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_dimensions_covered",
-      "target": "test_data_canvas_dimensions_covered_founder_market_fit_risk"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L210",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_dimensions_covered",
-      "target": "test_data_canvas_dimensions_covered_market_timing"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L208",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_dimensions_covered",
-      "target": "test_data_canvas_dimensions_covered_problem_discovery"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L211",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_dimensions_covered",
-      "target": "test_data_canvas_dimensions_covered_solution_pressure"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L209",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_dimensions_covered",
-      "target": "test_data_canvas_dimensions_covered_target_audience"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L217",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_artifacts_generated",
-      "target": "test_data_canvas_artifacts_generated_lean_canvas"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L219",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_artifacts_generated",
-      "target": "test_data_canvas_artifacts_generated_one_pager"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L218",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_artifacts_generated",
-      "target": "test_data_canvas_artifacts_generated_risk_register"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L224",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_audio_generated",
-      "target": "test_data_canvas_audio_generated_fellow_founder"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L222",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_audio_generated",
-      "target": "test_data_canvas_audio_generated_skeptical_vc"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/test_data/canvas.json",
-      "source_location": "L223",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_data_canvas_audio_generated",
-      "target": "test_data_canvas_audio_generated_target_customer"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/test_synthesis_stage.py",
-      "source_location": "L4",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_test_synthesis_stage",
-      "target": "ui_synthesis"
     },
     {
       "relation": "contains",
@@ -40649,5 +39289,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "847ae53dd4295c7fd02b003ee9496f3c02b08de2"
+  "built_at_commit": "731b50bf2cdaaee0c147f4797c5342fb89f3b920"
 }
